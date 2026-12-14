@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2-Set PHUL+ | Cut-Optimized Strength Tracker</title>
+
+  <!-- Mobile PWA & Native Home-Screen Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PHUL+ 2-Set" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Fast, offline-first 4-day 2-Set PHUL+ workout tracker built for strength retention during fat loss." />
+
+  <!-- Embedded SVG App Icon (Data URI) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='20' y='20' width='472' height='472' rx='96' fill='none' stroke='%2310b981' stroke-width='16' stroke-opacity='0.35'/%3E%3Cg fill='none' stroke='%2310b981' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='118' y1='256' x2='394' y2='256'/%3E%3Crect x='76' y='184' width='42' height='144' rx='14' fill='%2310b981'/%3E%3Crect x='134' y='148' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='334' y='148' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='394' y='184' width='42' height='144' rx='14' fill='%2310b981'/%3E%3C/g%3E%3Ctext x='256' y='444' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='56' fill='%23fafafa' letter-spacing='4'%3E2-SET PHUL+%3C/text%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2309090b'/%3E%3Cg fill='none' stroke='%2310b981' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='118' y1='236' x2='394' y2='236'/%3E%3Crect x='76' y='164' width='42' height='144' rx='14' fill='%2310b981'/%3E%3Crect x='134' y='128' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='334' y='128' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='394' y='164' width='42' height='144' rx='14' fill='%2310b981'/%3E%3C/g%3E%3Ctext x='256' y='430' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='54' fill='%23fafafa' letter-spacing='3'%3E2-SET PHUL+%3C/text%3E%3C/svg%3E" />
+
+  <!-- Inline Web App Manifest -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%222-Set%20PHUL%2B%20Workout%20Tracker%22%2C%22short_name%22%3A%22PHUL%2B%202-Set%22%2C%22description%22%3A%224-Day%202-Set%20PHUL%2B%20strength%20and%20hypertrophy%20tracker%20for%20cutting.%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2309090b%22%2C%22theme_color%22%3A%22%2309090b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%252309090b%27%2F%253E%253Cg%2520fill%3D%27none%27%2520stroke%3D%27%252310b981%27%2520stroke-width%3D%2732%27%253E%253Cline%2520x1%3D%27118%27%2520y1%3D%27256%27%2520x2%3D%27394%27%2520y2%3D%27256%27%2F%253E%253Crect%2520x%3D%2776%27%2520y%3D%27184%27%2520width%3D%2742%27%2520height%3D%27144%27%2520rx%3D%2714%27%2520fill%3D%27%252310b981%27%2F%253E%253Crect%2520x%3D%27134%27%2520y%3D%27148%27%2520width%3D%2744%27%2520height%3D%27216%27%2520rx%3D%2714%27%2520fill%3D%27%252310b981%27%2F%253E%253Crect%2520x%3D%27334%27%2520y%3D%27148%27%2520width%3D%2744%27%2520height%3D%27216%27%2520rx%3D%2714%27%2520fill%3D%27%252310b981%27%2F%253E%253Crect%2520x%3D%27394%27%2520y%3D%27184%27%2520width%3D%2742%27%2520height%3D%27144%27%2520rx%3D%2714%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fg%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            surface: '#18181b',
+            surfaceHover: '#27272a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18, ReactDOM, Babel Standalone, Lucide Icons via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script crossorigin src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+
+    html, body {
+      background-color: #09090b;
+      color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+
+    /* Prevent double-tap zoom on gym buttons */
+    button, input, select {
+      touch-action: manipulation;
+    }
+
+    /* Hide spin buttons on numeric inputs */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .safe-top {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-50 min-h-screen selection:bg-emerald-500/30">
+  <div id="root"></div>
+
+  <!-- Generate crisp 180x180 PNG apple-touch-icon dynamically for iOS home-screen polish -->
+  <script>
+    (function generateAppleTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, 180, 180);
+        // Subtle emerald border glow
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(8, 8, 164, 164);
+        // Barbell graphic
+        ctx.fillStyle = '#10b981';
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(42, 82);
+        ctx.lineTo(138, 82);
+        ctx.stroke();
+        const plates = [
+          [26, 58, 14, 48],
+          [44, 46, 16, 72],
+          [120, 46, 16, 72],
+          [140, 58, 14, 48],
+        ];
+        plates.forEach(([x, y, w, h]) => {
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x, y, w, h, 4);
+          else ctx.rect(x, y, w, h);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#fafafa';
+        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('2-SET PHUL+', 90, 152);
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.getElementById('apple-touch-icon-link');
+        if (link) link.href = pngUrl;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+    // =========================================================================
+    // 1. LUCIDE ICON WRAPPER (Resilient React adapter for Lucide UMD)
+    // =========================================================================
+    const Icon = ({ name, size = 18, className = '', strokeWidth = 2 }) => {
+      const svgMarkup = useMemo(() => {
+        try {
+          const lib = window.lucide;
+          if (!lib || !lib.icons) return '';
+          const iconDef = lib.icons[name];
+          if (!iconDef) return '';
+          const el = lib.createElement(iconDef);
+          el.setAttribute('width', String(size));
+          el.setAttribute('height', String(size));
+          el.setAttribute('stroke-width', String(strokeWidth));
+          el.setAttribute('class', className);
+          return el.outerHTML;
+        } catch (err) {
+          return '';
+        }
+      }, [name, size, className, strokeWidth]);
+
+      if (!svgMarkup) {
+        return <span className={`inline-block ${className}`} style={{ width: size, height: size }} />;
+      }
+      return <span className="inline-flex items-center justify-center shrink-0" dangerouslySetInnerHTML={{ __html: svgMarkup }} />;
+    };
+
+    // =========================================================================
+    // 2. PRE-LOADED 4-DAY "2-SET PHUL+" ROUTINE (COMPLETE — ALL 29 EXERCISES)
+    // =========================================================================
+    const STORAGE_KEY = 'phul_plus_2set_data_v1';
+
+    const DEFAULT_ROUTINE = [
+      {
+        dayIndex: 0,
+        id: 'day-1',
+        shortName: 'D1 Upper Pwr',
+        name: 'Day 1: Upper Power',
+        scheduleHint: 'Mon',
+        focus: 'Heavy Upper Compounds • 2 Working Sets',
+        exercises: [
+          {
+            id: 'd1-bench',
+            name: 'Barbell Bench Press',
+            sets: 2,
+            minReps: 4,
+            maxReps: 6,
+            step: 2.5,
+            defaultWeight: 80,
+            rir: '1',
+            restSeconds: 180,
+            hasWarmup: true,
+            isKeyLift: true,
+            repSuffix: '',
+            cue: 'Rack the moment bar speed stalls (no spotter).'
+          },
+          {
+            id: 'd1-cs-row',
+            name: 'Chest-Supported Row',
+            sets: 2,
+            minReps: 5,
+            maxReps: 7,
+            step: 2.5,
+            defaultWeight: 60,
+            rir: '0–1',
+            restSeconds: 180,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Chest on pad to protect lower back before squats.'
+          },
+          {
+            id: 'd1-incline-db',
+            name: 'Incline Dumbbell Press (30°)',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 2,
+            defaultWeight: 28,
+            rir: '0–1',
+            restSeconds: 180,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: '1-second pause at bottom stretch.'
+          },
+          {
+            id: 'd1-pullup-lat',
+            name: 'Weighted Pull-Up / Lat Pulldown',
+            sets: 2,
+            minReps: 5,
+            maxReps: 7,
+            step: 2.5,
+            defaultWeight: 70,
+            rir: '0–1',
+            restSeconds: 180,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Drive elbows down toward pockets.'
+          },
+          {
+            id: 'd1-ohp',
+            name: 'Barbell Overhead Press',
+            sets: 2,
+            minReps: 5,
+            maxReps: 7,
+            step: 2.5,
+            defaultWeight: 45,
+            rir: '1',
+            restSeconds: 180,
+            hasWarmup: false,
+            isKeyLift: true,
+            repSuffix: '',
+            cue: 'Brace abs/glutes; avoid leaning back.'
+          },
+          {
+            id: 'd1-lat-raise',
+            name: 'Dumbbell Lateral Raise',
+            sets: 2,
+            minReps: 8,
+            maxReps: 10,
+            step: 2,
+            defaultWeight: 12,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Slight forward lean, lead with elbows.'
+          },
+          {
+            id: 'd1-ez-curl',
+            name: 'EZ-Bar Curl',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 2.5,
+            defaultWeight: 30,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Pin elbows to ribs; 2s lowering phase.'
+          },
+          {
+            id: 'd1-cgb-pushdown',
+            name: 'Close-Grip Bench / Cable Pushdown',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 2.5,
+            defaultWeight: 35,
+            rir: '0–1',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Focus on strong triceps lockout.'
+          }
+        ]
+      },
+      {
+        dayIndex: 1,
+        id: 'day-2',
+        shortName: 'D2 Lower Pwr',
+        name: 'Day 2: Lower Power',
+        scheduleHint: 'Tue',
+        focus: 'Heavy Squats & Hinge • 2 Working Sets',
+        exercises: [
+          {
+            id: 'd2-squat',
+            name: 'Barbell Back Squat',
+            sets: 2,
+            minReps: 4,
+            maxReps: 6,
+            step: 5,
+            defaultWeight: 110,
+            rir: '1',
+            restSeconds: 180,
+            hasWarmup: true,
+            isKeyLift: true,
+            repSuffix: '',
+            cue: 'Set safety pins 2 inches below bottom depth.'
+          },
+          {
+            id: 'd2-rdl',
+            name: 'Barbell Romanian Deadlift (RDL)',
+            sets: 2,
+            minReps: 5,
+            maxReps: 7,
+            step: 5,
+            defaultWeight: 100,
+            rir: '1',
+            restSeconds: 180,
+            hasWarmup: false,
+            isKeyLift: true,
+            repSuffix: '',
+            cue: 'Push hips back until hamstrings reach max stretch.'
+          },
+          {
+            id: 'd2-leg-press',
+            name: 'Leg Press',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 5,
+            defaultWeight: 160,
+            rir: '0–1',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Low-to-mid foot placement for quad bias.'
+          },
+          {
+            id: 'd2-seated-curl',
+            name: 'Seated Leg Curl',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 2.5,
+            defaultWeight: 55,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Control the eccentric; full stretch at top.'
+          },
+          {
+            id: 'd2-standing-calf',
+            name: 'Standing Calf Raise',
+            sets: 2,
+            minReps: 6,
+            maxReps: 8,
+            step: 5,
+            defaultWeight: 80,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Mandatory 2-second pause at bottom stretch.'
+          },
+          {
+            id: 'd2-abs-pwr',
+            name: 'Hanging Leg Raise / Cable Crunch',
+            sets: 2,
+            minReps: 8,
+            maxReps: 12,
+            step: 2.5,
+            defaultWeight: 30,
+            rir: '0–1',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Curl pelvis toward ribs.'
+          }
+        ]
+      },
+      {
+        dayIndex: 2,
+        id: 'day-3',
+        shortName: 'D3 Upper Hyp',
+        name: 'Day 3: Upper Hypertrophy',
+        scheduleHint: 'Thu',
+        focus: 'Upper Volume & Stretch • 2 Working Sets',
+        exercises: [
+          {
+            id: 'd3-incline-press',
+            name: 'Incline Barbell / Machine Chest Press',
+            sets: 2,
+            minReps: 8,
+            maxReps: 10,
+            step: 2.5,
+            defaultWeight: 65,
+            rir: '0–1',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Controlled 3-second negative.'
+          },
+          {
+            id: 'd3-neutral-pulldown',
+            name: 'Neutral-Grip Lat Pulldown',
+            sets: 2,
+            minReps: 8,
+            maxReps: 12,
+            step: 2.5,
+            defaultWeight: 65,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Let shoulder blades elevate fully at top.'
+          },
+          {
+            id: 'd3-pec-deck',
+            name: 'Pec Deck / Seated Cable Flye',
+            sets: 2,
+            minReps: 10,
+            maxReps: 12,
+            step: 2.5,
+            defaultWeight: 45,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Constant tension; deep pec stretch.'
+          },
+          {
+            id: 'd3-sa-db-row',
+            name: 'Single-Arm Dumbbell Row',
+            sets: 2,
+            minReps: 8,
+            maxReps: 12,
+            step: 2,
+            defaultWeight: 30,
+            rir: '0',
+            restSeconds: 120,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Pull dumbbell toward hip pocket.'
+          },
+          {
+            id: 'd3-seated-lat-raise',
+            name: 'Seated Dumbbell / Machine Lateral Raise',
+            sets: 2,
+            minReps: 10,
+            maxReps: 15,
+            step: 2,
+            defaultWeight: 10,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Seated posture prevents body momentum.'
+          },
+          {
+            id: 'd3-rear-delt',
+            name: 'Reverse Pec Deck / Rear Delt Flye',
+            sets: 2,
+            minReps: 12,
+            maxReps: 15,
+            step: 2.5,
+            defaultWeight: 40,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Sweep wide for rear-delt isolation.'
+          },
+          {
+            id: 'd3-incline-curl',
+            name: 'Incline Dumbbell Curl (45–60°)',
+            sets: 2,
+            minReps: 8,
+            maxReps: 12,
+            step: 2,
+            defaultWeight: 12,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Arms hang behind torso for peak stretch.'
+          },
+          {
+            id: 'd3-oh-tri',
+            name: 'Overhead Cable Tricep Extension',
+            sets: 2,
+            minReps: 10,
+            maxReps: 12,
+            step: 2.5,
+            defaultWeight: 25,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Keep elbows fixed; full stretch behind head.'
+          },
+          {
+            id: 'd3-hammer-curl',
+            name: 'Dumbbell Hammer Curl',
+            sets: 2,
+            minReps: 8,
+            maxReps: 12,
+            step: 2,
+            defaultWeight: 14,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Neutral grip for brachialis & forearm thickness.'
+          }
+        ]
+      },
+      {
+        dayIndex: 3,
+        id: 'day-4',
+        shortName: 'D4 Lower Hyp',
+        name: 'Day 4: Lower Hypertrophy',
+        scheduleHint: 'Fri',
+        focus: 'Quad Bias, Unilateral & Isolations • 2 Working Sets',
+        exercises: [
+          {
+            id: 'd4-heel-squat',
+            name: 'High-Bar Heel-Elevated / Smith Squat',
+            sets: 2,
+            minReps: 8,
+            maxReps: 10,
+            step: 2.5,
+            defaultWeight: 85,
+            rir: '1',
+            restSeconds: 150,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Heels elevated on 2.5 kg plates for quad bias.'
+          },
+          {
+            id: 'd4-bss-lunge',
+            name: 'Bulgarian Split Squat / Walking Lunge',
+            sets: 2,
+            minReps: 8,
+            maxReps: 10,
+            step: 2,
+            defaultWeight: 20,
+            rir: '0–1',
+            restSeconds: 150,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '/leg',
+            cue: 'Controlled descent; keep torso upright.'
+          },
+          {
+            id: 'd4-leg-ext',
+            name: 'Leg Extension',
+            sets: 2,
+            minReps: 10,
+            maxReps: 15,
+            step: 2.5,
+            defaultWeight: 60,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: '1-second squeeze at top; 3-second negative.'
+          },
+          {
+            id: 'd4-lying-curl',
+            name: 'Lying Leg Curl',
+            sets: 2,
+            minReps: 10,
+            maxReps: 15,
+            step: 2.5,
+            defaultWeight: 45,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Keep hips pressed flat into bench.'
+          },
+          {
+            id: 'd4-seated-calf',
+            name: 'Seated / Leg-Press Calf Raise',
+            sets: 2,
+            minReps: 10,
+            maxReps: 15,
+            step: 5,
+            defaultWeight: 60,
+            rir: '0',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: '2-second bottom stretch pause on every rep.'
+          },
+          {
+            id: 'd4-ab-wheel',
+            name: 'Ab Wheel Rollout / Decline Sit-Up',
+            sets: 2,
+            minReps: 10,
+            maxReps: 15,
+            step: 2.5,
+            defaultWeight: 0,
+            rir: '0–1',
+            restSeconds: 90,
+            hasWarmup: false,
+            isKeyLift: false,
+            repSuffix: '',
+            cue: 'Keep ribs tucked down throughout.'
+          }
+        ]
+      }
+    ];
+
+    const getInitialState = () => ({
+      version: 1,
+      routine: DEFAULT_ROUTINE,
+      sessions: [],
+      activeDrafts: {}, // { [dayId]: { [exerciseId]: [{ weight, reps, completed }, { weight, reps, completed }] } }
+      nextDayIndex: 0,
+      bodyweights: [
+        {
+          id: 'bw-initial',
+          dateISO: new Date().toISOString(),
+          weight: 220,
+          unit: 'lbs'
+        }
+      ],
+      settings: {
+        bwUnit: 'lbs',
+        soundEnabled: true,
+        vibrateEnabled: true
+      }
+    });
+
+    // =========================================================================
+    // 3. UTILITIES: AUDIO CHIME, FORMATTERS, WARM-UP RAMP, PROGRESSION ENGINE
+    // =========================================================================
+    let sharedAudioCtx = null;
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playRestChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+
+        const now = sharedAudioCtx.currentTime;
+        const freqs = [587.33, 880]; // D5 -> A5 warm gentle chime
+        freqs.forEach((freq, idx) => {
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.45);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r.toString().padStart(2, '0')}`;
+    }
+
+    function formatKg(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return '0';
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function bwToKg(weight, unit) {
+      const n = Number(weight) || 0;
+      return unit === 'lbs' ? n / 2.20462262 : n;
+    }
+
+    function convertBw(weight, fromUnit, toUnit) {
+      if (fromUnit === toUnit) return Number(weight);
+      if (fromUnit === 'lbs' && toUnit === 'kg') return Number((weight / 2.20462262).toFixed(1));
+      return Number((weight * 2.20462262).toFixed(1));
+    }
+
+    function formatShortDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      } catch {
+        return '';
+      }
+    }
+
+    function formatTodayHeader() {
+      return new Date().toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    // Dynamic Warm-Up Ramp rounded to nearest 2.5 kg (matches 80 kg => 20x8, 50x4, 65x2)
+    function computeWarmupRamp(workingWeight) {
+      const w = Math.max(20, Number(workingWeight) || 20);
+      const roundUp25 = (val) => Math.max(20, Math.ceil(val / 2.5) * 2.5);
+      const w60 = roundUp25(w * 0.60);
+      const w80 = roundUp25(w * 0.80);
+      return [
+        { label: 'Empty Bar', weight: 20, reps: 8 },
+        { label: '~60%', weight: Math.min(w, w60), reps: 4 },
+        { label: '~80%', weight: Math.min(w, w80), reps: 2 }
+      ];
+    }
+
+    // Extract history for a specific exercise (newest first)
+    function getExerciseHistory(sessions, exerciseId) {
+      const logs = [];
+      for (let i = sessions.length - 1; i >= 0; i--) {
+        const s = sessions[i];
+        const found = s.exercises?.find((e) => e.exerciseId === exerciseId);
+        if (found && found.sets && found.sets.length > 0) {
+          logs.push({
+            sessionId: s.id,
+            dateISO: s.dateISO,
+            bodyweightKg: s.bodyweightKg,
+            sets: found.sets
+          });
+        }
+      }
+      return logs;
+    }
+
+    /**
+     * ROLLING-WINDOW PROGRESSION ENGINE (STRICTLY LAST 2 SESSIONS ONLY)
+     * Never compares to stale all-time PRs from heavier bodyweights.
+     */
+    function evaluateProgression(exercise, sessions) {
+      const allHistory = getExerciseHistory(sessions, exercise.id);
+      const lastTwo = allHistory.slice(0, 2); // Strictly last 2 sessions
+
+      if (lastTwo.length === 0) {
+        return {
+          status: 'baseline',
+          badgeColor: 'zinc',
+          recommendedWeight: exercise.defaultWeight,
+          suggestedReps: [exercise.minReps, exercise.minReps],
+          badgeText: `Baseline ${formatKg(exercise.defaultWeight)} kg — target ${exercise.minReps}–${exercise.maxReps} reps`,
+          lastSummary: null,
+          lastTwo
+        };
+      }
+
+      const prev = lastTwo[0];
+      const prev2 = lastTwo[1] || null;
+      const s1 = prev.sets[0] || { weight: exercise.defaultWeight, reps: exercise.minReps };
+      const s2 = prev.sets[1] || { weight: s1.weight, reps: s1.reps };
+
+      const prevWeight = Number(s1.weight);
+      const s1Reps = Number(s1.reps);
+      const s2Reps = Number(s2.reps);
+      const lastSummary = `Last: ${formatKg(prevWeight)} kg × ${s1Reps}, ${s2Reps}`;
+
+      // 1. Check Smart Rollback (Amber — No Shame):
+      // Trigger A: Set 1 dropped below minimum target rep floor
+      const droppedBelowFloor = s1Reps < exercise.minReps;
+
+      // Trigger B: Reps declined across 2 consecutive sessions (prev vs prev2 at >= same weight)
+      let declinedTwoSessions = false;
+      if (prev2 && prev2.sets && prev2.sets.length >= 1) {
+        const p2s1 = prev2.sets[0];
+        const p2s2 = prev2.sets[1] || p2s1;
+        const p2Weight = Number(p2s1.weight);
+        const p2Total = Number(p2s1.reps) + Number(p2s2.reps);
+        const p1Total = s1Reps + s2Reps;
+        // Same or lower weight yet Set 1 dropped AND total reps fell by >= 2 across the 2 sessions
+        if (prevWeight <= p2Weight && s1Reps < Number(p2s1.reps) && p1Total <= p2Total - 2) {
+          declinedTwoSessions = true;
+        }
+      }
+
+      if (droppedBelowFloor || declinedTwoSessions) {
+        const rollbackWeight = Math.max(0, Number((prevWeight - exercise.step).toFixed(2)));
+        const reason = droppedBelowFloor
+          ? `Set 1 dipped below ${exercise.minReps} reps`
+          : `Fatigue dipped reps across 2 sessions`;
+        return {
+          status: 'rollback',
+          badgeColor: 'amber',
+          recommendedWeight: rollbackWeight,
+          suggestedReps: [exercise.minReps, exercise.minReps],
+          badgeText: `Smart Reset (-${formatKg(exercise.step)} kg) — ${reason}. Rebuild strong!`,
+          lastSummary,
+          lastTwo
+        };
+      }
+
+      // 2. Check Progress Up (Green Badge):
+      // Set 1 hit top of target rep range AND Set 2 within 2–3 reps of Set 1
+      const allowedDrop = exercise.maxReps <= 8 ? 2 : 3;
+      const hitTopRange = s1Reps >= exercise.maxReps && s2Reps >= (s1Reps - allowedDrop);
+
+      if (hitTopRange) {
+        const nextWeight = Number((prevWeight + exercise.step).toFixed(2));
+        return {
+          status: 'progress',
+          badgeColor: 'emerald',
+          recommendedWeight: nextWeight,
+          suggestedReps: [exercise.minReps, exercise.minReps],
+          badgeText: `Ready to Progress (+${formatKg(exercise.step)} kg)`,
+          lastSummary,
+          lastTwo
+        };
+      }
+
+      // 3. Hold & Build (Blue/Neutral Badge):
+      return {
+        status: 'hold',
+        badgeColor: 'sky',
+        recommendedWeight: prevWeight,
+        suggestedReps: [
+          Math.min(exercise.maxReps, Math.max(exercise.minReps, s1Reps)),
+          Math.min(exercise.maxReps, Math.max(exercise.minReps - 2, s2Reps))
+        ],
+        badgeText: `Hold ${formatKg(prevWeight)} kg — aim to match or add +1 rep`,
+        lastSummary,
+        lastTwo
+      };
+    }
+
+    // =========================================================================
+    // 4. QUICK-PARSE TEXT / DICTATION ENGINE
+    // =========================================================================
+    const ALIAS_MAP = {
+      ohp: ['overhead press', 'barbell overhead'],
+      rdl: ['romanian deadlift'],
+      bss: ['bulgarian split squat'],
+      bench: ['barbell bench press', 'chest press'],
+      incline: ['incline dumbbell', 'incline barbell', 'incline dumbbell curl'],
+      squat: ['barbell back squat', 'smith squat', 'heel-elevated', 'bulgarian split squat'],
+      row: ['chest-supported row', 'single-arm dumbbell row'],
+      pulldown: ['lat pulldown', 'neutral-grip lat pulldown'],
+      pullup: ['weighted pull-up'],
+      lat: ['lateral raise', 'lat pulldown'],
+      lateral: ['lateral raise'],
+      rear: ['rear delt', 'reverse pec'],
+      fly: ['pec deck', 'cable flye', 'rear delt'],
+      flye: ['pec deck', 'cable flye', 'rear delt'],
+      pec: ['pec deck'],
+      curl: ['ez-bar curl', 'incline dumbbell curl', 'hammer curl', 'seated leg curl', 'lying leg curl'],
+      hammer: ['hammer curl'],
+      tricep: ['tricep extension', 'pushdown'],
+      pushdown: ['cable pushdown'],
+      calf: ['calf raise'],
+      calves: ['calf raise'],
+      abs: ['hanging leg raise', 'cable crunch', 'ab wheel'],
+      ab: ['ab wheel', 'cable crunch'],
+      crunch: ['cable crunch'],
+      press: ['leg press', 'bench press', 'overhead press', 'chest press'],
+      ext: ['leg extension', 'tricep extension'],
+      extension: ['leg extension', 'tricep extension'],
+      lunge: ['walking lunge']
+    };
+
+    function parseQuickInput(rawInput, dayExercises) {
+      const input = rawInput.trim().toLowerCase();
+      if (!input) return { error: 'Type something like "bench 80 5, 4" or "squat 110 6 5".' };
+
+      // Extract all numeric tokens (supports decimals like 82.5)
+      const numMatches = input.match(/\d+(?:\.\d+)?/g);
+      if (!numMatches || numMatches.length < 2) {
+        return { error: 'Include exercise + weight & reps (e.g., "bench 80 5, 4").' };
+      }
+
+      // Extract text part before first number (or all non-numeric words)
+      const firstNumIdx = input.search(/\d/);
+      const nameQuery = (firstNumIdx > 0 ? input.slice(0, firstNumIdx) : input.replace(/\d+(?:\.\d+)?/g, ''))
+        .replace(/[^a-z\s-]/g, ' ')
+        .replace(/\b(kg|kgs|lbs|lb|for|reps|rep|sets|set|at|x|by|and)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!nameQuery) {
+        return { error: 'Include an exercise name (e.g., "bench 80 5, 4").' };
+      }
+
+      const queryTokens = nameQuery.split(' ').filter(Boolean);
+
+      // Score every exercise on the current day
+      let bestEx = null;
+      let bestScore = 0;
+
+      dayExercises.forEach((ex) => {
+        const exLower = ex.name.toLowerCase();
+        const exClean = exLower.replace(/[^a-z0-9\s]/g, ' ');
+        const exTokens = exClean.split(/\s+/).filter(Boolean);
+        let score = 0;
+
+        if (exClean.includes(nameQuery)) score += 12;
+
+        queryTokens.forEach((qt) => {
+          if (qt.length < 2) return;
+          // Direct token match
+          if (exTokens.some((et) => et === qt)) score += 6;
+          else if (exTokens.some((et) => et.startsWith(qt) || qt.startsWith(et))) score += 4;
+          else if (exClean.includes(qt)) score += 3;
+
+          // Alias match
+          const aliases = ALIAS_MAP[qt];
+          if (aliases && aliases.some((a) => exLower.includes(a))) {
+            score += 5;
+          }
+        });
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestEx = ex;
+        }
+      });
+
+      if (!bestEx || bestScore < 3) {
+        return { error: `No exercise matching "${nameQuery}" on today's session.` };
+      }
+
+      const nums = numMatches.map(Number);
+      let weight = null;
+      let rep1 = null;
+      let rep2 = null;
+
+      if (nums.length >= 3) {
+        weight = nums[0];
+        rep1 = Math.round(nums[1]);
+        rep2 = Math.round(nums[2]);
+      } else if (nums.length === 2) {
+        // Two numbers: if exercise defaultWeight is 0 (e.g. Ab Wheel), treat as rep1, rep2; else weight + rep1 (mirror to rep2)
+        if (bestEx.defaultWeight === 0) {
+          weight = 0;
+          rep1 = Math.round(nums[0]);
+          rep2 = Math.round(nums[1]);
+        } else {
+          weight = nums[0];
+          rep1 = Math.round(nums[1]);
+          rep2 = Math.round(nums[1]);
+        }
+      }
+
+      return {
+        exercise: bestEx,
+        weight,
+        rep1,
+        rep2
+      };
+    }
+
+    // =========================================================================
+    // 5. MAIN APPLICATION COMPONENT
+    // =========================================================================
+    function App() {
+      const [appState, setAppState] = useState(() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.routine) && parsed.routine.length === 4) {
+              return {
+                ...getInitialState(),
+                ...parsed,
+                settings: { ...getInitialState().settings, ...(parsed.settings || {}) }
+              };
+            }
+          }
+        } catch (e) {
+          console.error('Failed to load localStorage state', e);
+        }
+        return getInitialState();
+      });
+
+      const [activeTab, setActiveTab] = useState('workout'); // 'workout' | 'progress' | 'history'
+      const [selectedDayIndex, setSelectedDayIndex] = useState(() => appState.nextDayIndex || 0);
+      const [quickInput, setQuickInput] = useState('');
+      const [isListening, setIsListening] = useState(false);
+      const [toast, setToast] = useState(null);
+      const [expandedWarmups, setExpandedWarmups] = useState({});
+      const [warmupChecks, setWarmupChecks] = useState({});
+      const [showSettings, setShowSettings] = useState(false);
+      const [exerciseModal, setExerciseModal] = useState(null); // { dayIndex, exercise, tab: 'history' | 'edit' }
+      const [addExerciseModal, setAddExerciseModal] = useState(false);
+
+      // Rest Timer state (timestamp-based so screen lock never drifts)
+      const [timer, setTimer] = useState(null); // { exerciseName, duration, endTime, remaining, paused, finished }
+
+      // Persist to localStorage whenever appState changes
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          console.error('Failed to save state', e);
+        }
+      }, [appState]);
+
+      // Toast helper
+      const toastTimerRef = useRef(null);
+      const showToast = useCallback((message, type = 'success') => {
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        setToast({ message, type });
+        toastTimerRef.current = setTimeout(() => setToast(null), 3200);
+      }, []);
+
+      // Rest Timer Interval
+      useEffect(() => {
+        if (!timer || timer.paused || timer.finished) return;
+        const interval = setInterval(() => {
+          const left = Math.max(0, (timer.endTime - Date.now()) / 1000);
+          if (left <= 0) {
+            setTimer((prev) => (prev ? { ...prev, remaining: 0, finished: true } : null));
+            if (appState.settings.soundEnabled) playRestChime();
+            if (appState.settings.vibrateEnabled && navigator.vibrate) {
+              navigator.vibrate([180, 90, 180]);
+            }
+          } else {
+            setTimer((prev) => (prev ? { ...prev, remaining: left } : null));
+          }
+        }, 250);
+        return () => clearInterval(interval);
+      }, [timer?.paused, timer?.finished, timer?.endTime, appState.settings.soundEnabled, appState.settings.vibrateEnabled]);
+
+      const startRestTimer = useCallback((seconds, exerciseName) => {
+        unlockAudio();
+        const now = Date.now();
+        setTimer({
+          exerciseName,
+          duration: seconds,
+          endTime: now + seconds * 1000,
+          remaining: seconds,
+          paused: false,
+          finished: false
+        });
+      }, []);
+
+      const currentDay = appState.routine[selectedDayIndex] || appState.routine[0];
+
+      // Pre-compute rolling progression recommendations for every exercise on current day
+      const progressionMap = useMemo(() => {
+        const map = {};
+        currentDay.exercises.forEach((ex) => {
+          map[ex.id] = evaluateProgression(ex, appState.sessions);
+        });
+        return map;
+      }, [currentDay, appState.sessions]);
+
+      // Helper to read current set values (draft overrides smart recommendation)
+      const getSetsForExercise = useCallback(
+        (ex) => {
+          const dayDraft = appState.activeDrafts[currentDay.id] || {};
+          const existing = dayDraft[ex.id];
+          if (existing && existing.length === 2) return existing;
+          const prog = progressionMap[ex.id] || evaluateProgression(ex, appState.sessions);
+          return [
+            { weight: prog.recommendedWeight, reps: prog.suggestedReps[0], completed: false },
+            { weight: prog.recommendedWeight, reps: prog.suggestedReps[1], completed: false }
+          ];
+        },
+        [appState.activeDrafts, currentDay.id, progressionMap, appState.sessions]
+      );
+
+      // Update a specific set in activeDrafts
+      const updateSet = useCallback(
+        (exercise, setIdx, patch) => {
+          setAppState((prev) => {
+            const dayDraft = { ...(prev.activeDrafts[currentDay.id] || {}) };
+            const prog = evaluateProgression(exercise, prev.sessions);
+            const currentSets = dayDraft[exercise.id]
+              ? dayDraft[exercise.id].map((s) => ({ ...s }))
+              : [
+                  { weight: prog.recommendedWeight, reps: prog.suggestedReps[0], completed: false },
+                  { weight: prog.recommendedWeight, reps: prog.suggestedReps[1], completed: false }
+                ];
+
+            const wasCompleted = currentSets[setIdx].completed;
+            currentSets[setIdx] = { ...currentSets[setIdx], ...patch };
+
+            // If user edits weight on Set 1 and Set 2 isn't completed yet, sync Set 2 weight smoothly
+            if (setIdx === 0 && patch.weight !== undefined && !currentSets[1].completed) {
+              currentSets[1].weight = patch.weight;
+            }
+
+            // Trigger automatic rest timer when checking off Set 1!
+            if (setIdx === 0 && patch.completed === true && !wasCompleted) {
+              startRestTimer(exercise.restSeconds || 120, exercise.name);
+            }
+
+            dayDraft[exercise.id] = currentSets;
+            return {
+              ...prev,
+              activeDrafts: {
+                ...prev.activeDrafts,
+                [currentDay.id]: dayDraft
+              }
+            };
+          });
+        },
+        [currentDay.id, startRestTimer]
+      );
+
+      // Quick-Parse Submit
+      const handleQuickParse = (e) => {
+        if (e) e.preventDefault();
+        const result = parseQuickInput(quickInput, currentDay.exercises);
+        if (result.error) {
+          showToast(result.error, 'warn');
+          return;
+        }
+        const { exercise, weight, rep1, rep2 } = result;
+        unlockAudio();
+        setAppState((prev) => {
+          const dayDraft = { ...(prev.activeDrafts[currentDay.id] || {}) };
+          dayDraft[exercise.id] = [
+            { weight, reps: rep1, completed: true },
+            { weight, reps: rep2, completed: true }
+          ];
+          return {
+            ...prev,
+            activeDrafts: { ...prev.activeDrafts, [currentDay.id]: dayDraft }
+          };
+        });
+        setQuickInput('');
+        showToast(`Logged ${exercise.name}: ${formatKg(weight)} kg × ${rep1}, ${rep2}`, 'success');
+        const el = document.getElementById(`ex-card-${exercise.id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      // Voice Dictation (Web Speech API)
+      const handleVoiceDictate = () => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showToast('Use your phone keyboard mic to dictate directly into the bar!', 'info');
+          return;
+        }
+        try {
+          const rec = new SpeechRecognition();
+          rec.lang = 'en-US';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          setIsListening(true);
+          rec.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            setQuickInput(transcript);
+            setIsListening(false);
+            const parsed = parseQuickInput(transcript, currentDay.exercises);
+            if (!parsed.error) {
+              setAppState((prev) => {
+                const dayDraft = { ...(prev.activeDrafts[currentDay.id] || {}) };
+                dayDraft[parsed.exercise.id] = [
+                  { weight: parsed.weight, reps: parsed.rep1, completed: true },
+                  { weight: parsed.weight, reps: parsed.rep2, completed: true }
+                ];
+                return {
+                  ...prev,
+                  activeDrafts: { ...prev.activeDrafts, [currentDay.id]: dayDraft }
+                };
+              });
+              setQuickInput('');
+              showToast(`Voice logged ${parsed.exercise.name}: ${formatKg(parsed.weight)} kg × ${parsed.rep1}, ${parsed.rep2}`, 'success');
+            } else {
+              showToast(`Heard: "${transcript}" — tap Apply to edit`, 'info');
+            }
+          };
+          rec.onerror = () => {
+            setIsListening(false);
+            showToast('Voice capture cancelled. Try typing or keyboard mic.', 'warn');
+          };
+          rec.onend = () => setIsListening(false);
+          rec.start();
+        } catch {
+          setIsListening(false);
+        }
+      };
+
+      // Count completed sets on current day
+      const workoutStats = useMemo(() => {
+        let total = 0;
+        let completed = 0;
+        currentDay.exercises.forEach((ex) => {
+          const sets = getSetsForExercise(ex);
+          total += sets.length;
+          completed += sets.filter((s) => s.completed).length;
+        });
+        return { total, completed };
+      }, [currentDay, getSetsForExercise]);
+
+      // Latest bodyweight in kg
+      const latestBw = useMemo(() => {
+        if (!appState.bodyweights || appState.bodyweights.length === 0) {
+          return { weight: 220, unit: 'lbs', kg: bwToKg(220, 'lbs'), dateISO: new Date().toISOString() };
+        }
+        const sorted = [...appState.bodyweights].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+        const top = sorted[0];
+        return { ...top, kg: bwToKg(top.weight, top.unit) };
+      }, [appState.bodyweights]);
+
+      // Finish & Save Workout
+      const handleFinishWorkout = () => {
+        const loggedExercises = [];
+        currentDay.exercises.forEach((ex) => {
+          const sets = getSetsForExercise(ex);
+          const doneSets = sets.filter((s) => s.completed);
+          if (doneSets.length > 0) {
+            loggedExercises.push({
+              exerciseId: ex.id,
+              name: ex.name,
+              minReps: ex.minReps,
+              maxReps: ex.maxReps,
+              sets: sets.map((s) => ({
+                weight: Number(s.weight) || 0,
+                reps: Number(s.reps) || 0,
+                completed: !!s.completed
+              }))
+            });
+          }
+        });
+
+        if (loggedExercises.length === 0) {
+          showToast('Check off at least 1 set before saving your session.', 'warn');
+          return;
+        }
+
+        const newSession = {
+          id: `sess-${Date.now()}`,
+          dateISO: new Date().toISOString(),
+          dayIndex: currentDay.dayIndex,
+          dayId: currentDay.id,
+          dayName: currentDay.name,
+          bodyweightKg: Number(latestBw.kg.toFixed(2)),
+          exercises: loggedExercises
+        };
+
+        const nextIdx = (currentDay.dayIndex + 1) % 4;
+
+        setAppState((prev) => {
+          const updatedDrafts = { ...prev.activeDrafts };
+          delete updatedDrafts[currentDay.id];
+          return {
+            ...prev,
+            sessions: [...prev.sessions, newSession],
+            activeDrafts: updatedDrafts,
+            nextDayIndex: nextIdx
+          };
+        });
+
+        setTimer(null);
+        setSelectedDayIndex(nextIdx);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Saved ${currentDay.name}! Up next: ${appState.routine[nextIdx].name}`, 'success');
+      };
+
+      // No-Guilt Skip / Reset to Day 1
+      const handleSkipOrReset = (mode) => {
+        if (mode === 'reset-day1') {
+          setAppState((prev) => ({ ...prev, nextDayIndex: 0 }));
+          setSelectedDayIndex(0);
+          showToast('Fresh start! Rotation cleanly reset to Day 1: Upper Power.', 'info');
+        } else {
+          const nextIdx = (appState.nextDayIndex + 1) % 4;
+          setAppState((prev) => ({ ...prev, nextDayIndex: nextIdx }));
+          setSelectedDayIndex(nextIdx);
+          showToast(`No guilt — moved rotation to ${appState.routine[nextIdx].name}.`, 'info');
+        }
+      };
+
+      // Save customized exercise
+      const handleSaveExerciseEdit = (dayIndex, updatedEx) => {
+        setAppState((prev) => {
+          const newRoutine = prev.routine.map((d, idx) => {
+            if (idx !== dayIndex) return d;
+            return {
+              ...d,
+              exercises: d.exercises.map((e) => (e.id === updatedEx.id ? updatedEx : e))
+            };
+          });
+          return { ...prev, routine: newRoutine };
+        });
+        setExerciseModal(null);
+        showToast(`Updated ${updatedEx.name}`, 'success');
+      };
+
+      // Delete exercise
+      const handleDeleteExercise = (dayIndex, exId) => {
+        setAppState((prev) => {
+          const newRoutine = prev.routine.map((d, idx) => {
+            if (idx !== dayIndex) return d;
+            return {
+              ...d,
+              exercises: d.exercises.filter((e) => e.id !== exId)
+            };
+          });
+          return { ...prev, routine: newRoutine };
+        });
+        setExerciseModal(null);
+        showToast('Exercise removed from day.', 'info');
+      };
+
+      // Add new exercise
+      const handleAddExercise = (dayIndex, newEx) => {
+        setAppState((prev) => {
+          const newRoutine = prev.routine.map((d, idx) => {
+            if (idx !== dayIndex) return d;
+            return { ...d, exercises: [...d.exercises, newEx] };
+          });
+          return { ...prev, routine: newRoutine };
+        });
+        setAddExerciseModal(false);
+        showToast(`Added ${newEx.name} (2 sets)`, 'success');
+      };
+
+      // Export Backup (.json)
+      const handleExportBackup = () => {
+        try {
+          const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `phul-plus-2set-backup-${dateStr}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup exported (.json)!', 'success');
+        } catch {
+          showToast('Export failed. Try again.', 'warn');
+        }
+      };
+
+      // Import Backup (.json)
+      const handleImportBackup = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            if (!parsed || !Array.isArray(parsed.routine) || parsed.routine.length !== 4) {
+              throw new Error('Invalid format');
+            }
+            setAppState({
+              ...getInitialState(),
+              ...parsed,
+              settings: { ...getInitialState().settings, ...(parsed.settings || {}) }
+            });
+            setSelectedDayIndex(parsed.nextDayIndex || 0);
+            setShowSettings(false);
+            showToast('Backup restored successfully!', 'success');
+          } catch {
+            showToast('Invalid backup JSON file.', 'warn');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      // Bodyweight Log
+      const handleLogBodyweight = (weightVal, unit) => {
+        const num = parseFloat(weightVal);
+        if (Number.isNaN(num) || num <= 20 || num > 700) {
+          showToast('Enter a valid bodyweight.', 'warn');
+          return;
+        }
+        const entry = {
+          id: `bw-${Date.now()}`,
+          dateISO: new Date().toISOString(),
+          weight: Number(num.toFixed(1)),
+          unit
+        };
+        setAppState((prev) => ({
+          ...prev,
+          bodyweights: [...prev.bodyweights, entry],
+          settings: { ...prev.settings, bwUnit: unit }
+        }));
+        showToast(`Logged bodyweight: ${entry.weight} ${unit}`, 'success');
+      };
+
+      const handleDeleteSession = (sessionId) => {
+        setAppState((prev) => ({
+          ...prev,
+          sessions: prev.sessions.filter((s) => s.id !== sessionId)
+        }));
+        showToast('Session deleted.', 'info');
+      };
+
+      return (
+        <div className="min-h-screen bg-[#09090b] text-zinc-50 flex flex-col">
+          {/* STICKY TOP HEADER WITH SAFE-AREA CLEARANCE */}
+          <header className="sticky top-0 z-30 bg-[#09090b]/90 backdrop-blur-xl border-b border-zinc-800/80 safe-top">
+            <div className="max-w-xl mx-auto px-4 pb-3 flex items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                    <Icon name="Dumbbell" size={16} />
+                  </span>
+                  <h1 className="text-base font-extrabold tracking-tight text-white">
+                    2-Set PHUL+
+                  </h1>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/70">
+                    {formatTodayHeader()}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+                  Up Next: <span className="text-zinc-200 font-medium">{appState.routine[appState.nextDayIndex]?.name}</span>
+                </p>
+              </div>
+
+              <button
+                onClick={() => setShowSettings(true)}
+                aria-label="Settings & Backup"
+                className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 active:scale-95 transition"
+              >
+                <Icon name="Settings" size={19} />
+              </button>
+            </div>
+
+            {/* 4-DAY FLEXIBLE ROTATION TABS (Only visible on Workout Tab) */}
+            {activeTab === 'workout' && (
+              <div className="max-w-xl mx-auto px-3 pb-2.5">
+                <div className="grid grid-cols-4 gap-1.5">
+                  {appState.routine.map((day, idx) => {
+                    const isSelected = idx === selectedDayIndex;
+                    const isUpNext = idx === appState.nextDayIndex;
+                    const hasDraft =
+                      appState.activeDrafts[day.id] &&
+                      Object.values(appState.activeDrafts[day.id]).some((sets) => sets.some((s) => s.completed));
+
+                    return (
+                      <button
+                        key={day.id}
+                        onClick={() => setSelectedDayIndex(idx)}
+                        className={`relative py-2 px-1.5 rounded-xl text-center transition border ${
+                          isSelected
+                            ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300'
+                            : 'bg-zinc-900/90 border-zinc-800/80 text-zinc-400 active:bg-zinc-800'
+                        }`}
+                      >
+                        {isUpNext && (
+                          <span
+                            title="Logical Next Session"
+                            className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#09090b]"
+                          />
+                        )}
+                        <div className="text-[10px] font-bold uppercase tracking-wider opacity-75">
+                          Day {idx + 1} • {day.scheduleHint}
+                        </div>
+                        <div className="text-xs font-bold truncate mt-0.5">
+                          {idx === 0 ? 'Upper Pwr' : idx === 1 ? 'Lower Pwr' : idx === 2 ? 'Upper Hyp' : 'Lower Hyp'}
+                        </div>
+                        {hasDraft && (
+                          <div className="mt-1 h-0.5 w-6 mx-auto rounded-full bg-emerald-400/80" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* TOAST NOTIFICATION */}
+          {toast && (
+            <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none animate-slide-up">
+              <div
+                className={`px-4 py-3 rounded-2xl border shadow-2xl text-sm font-semibold flex items-center gap-2.5 backdrop-blur-xl ${
+                  toast.type === 'success'
+                    ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+                    : toast.type === 'warn'
+                    ? 'bg-amber-950/95 border-amber-500/50 text-amber-100'
+                    : 'bg-zinc-900/95 border-sky-500/50 text-sky-100'
+                }`}
+              >
+                <Icon
+                  name={toast.type === 'success' ? 'CheckCircle2' : toast.type === 'warn' ? 'AlertTriangle' : 'Sparkles'}
+                  size={18}
+                  className={
+                    toast.type === 'success'
+                      ? 'text-emerald-400'
+                      : toast.type === 'warn'
+                      ? 'text-amber-400'
+                      : 'text-sky-400'
+                  }
+                />
+                <span>{toast.message}</span>
+              </div>
+            </div>
+          )}
+
+          {/* MAIN SCROLLABLE CONTENT */}
+          <main
+            className={`flex-1 max-w-xl w-full mx-auto px-3.5 pt-3 ${
+              timer ? 'pb-48' : 'pb-28'
+            }`}
+          >
+            {activeTab === 'workout' && (
+              <div className="space-y-3.5">
+                {/* ACTIVE DAY BANNER + NO-GUILT SKIP / RESET TO DAY 1 */}
+                <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-lg font-extrabold text-white tracking-tight">
+                          {currentDay.name}
+                        </h2>
+                        {selectedDayIndex === appState.nextDayIndex && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            Next Up
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-zinc-400 mt-0.5">{currentDay.focus}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-xs font-bold text-emerald-400 tabular-nums">
+                        {workoutStats.completed}/{workoutStats.total} sets
+                      </div>
+                      <div className="text-[10px] text-zinc-500">2 sets / lift</div>
+                    </div>
+                  </div>
+
+                  {/* No-Guilt Schedule Controls */}
+                  <div className="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center gap-2">
+                    <button
+                      onClick={() => handleSkipOrReset('skip')}
+                      className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/70 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+                    >
+                      <Icon name="SkipForward" size={14} className="text-sky-400" />
+                      Skip Day
+                    </button>
+                    <button
+                      onClick={() => handleSkipOrReset('reset-day1')}
+                      className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/70 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+                    >
+                      <Icon name="RotateCcw" size={14} className="text-emerald-400" />
+                      Reset to Day 1
+                    </button>
+                  </div>
+                </div>
+
+                {/* QUICK-PARSE TEXT / DICTATION BAR */}
+                <form
+                  onSubmit={handleQuickParse}
+                  className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2 flex items-center gap-1.5 focus-within:border-emerald-500/60 transition"
+                >
+                  <button
+                    type="button"
+                    onClick={handleVoiceDictate}
+                    aria-label="Dictate exercise log"
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition ${
+                      isListening
+                        ? 'bg-red-500/20 text-red-400 border border-red-500/50 animate-pulse'
+                        : 'bg-zinc-800 text-zinc-300 active:bg-zinc-700'
+                    }`}
+                  >
+                    <Icon name="Mic" size={17} />
+                  </button>
+                  <input
+                    type="text"
+                    value={quickInput}
+                    onChange={(e) => setQuickInput(e.target.value)}
+                    placeholder='Quick log: "bench 80 5, 4" or "squat 110 6 5"'
+                    className="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 outline-none px-1.5 min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    className="h-10 px-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs tracking-wide active:scale-95 transition shrink-0"
+                  >
+                    Log
+                  </button>
+                </form>
+
+                {/* EXERCISE CARDS */}
+                <div className="space-y-3">
+                  {currentDay.exercises.map((ex, idx) => {
+                    const sets = getSetsForExercise(ex);
+                    const prog = progressionMap[ex.id];
+                    const bothDone = sets.every((s) => s.completed);
+                    const warmupOpen = !!expandedWarmups[ex.id];
+                    const warmupRamp = ex.hasWarmup ? computeWarmupRamp(sets[0].weight) : null;
+
+                    return (
+                      <div
+                        key={ex.id}
+                        id={`ex-card-${ex.id}`}
+                        className={`rounded-2xl border transition overflow-hidden ${
+                          bothDone
+                            ? 'bg-zinc-900/60 border-emerald-500/40'
+                            : 'bg-zinc-900 border-zinc-800'
+                        }`}
+                      >
+                        {/* Card Top Header */}
+                        <div className="p-3.5 pb-2.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <button
+                              onClick={() =>
+                                setExerciseModal({
+                                  dayIndex: selectedDayIndex,
+                                  exercise: ex,
+                                  tab: 'history'
+                                })
+                              }
+                              className="text-left group flex-1 min-w-0"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] font-bold text-zinc-500 tabular-nums">
+                                  #{idx + 1}
+                                </span>
+                                <h3 className="text-[15px] font-bold text-white group-active:text-emerald-400 truncate">
+                                  {ex.name}
+                                </h3>
+                                {bothDone && (
+                                  <Icon name="CheckCircle2" size={16} className="text-emerald-400 shrink-0" />
+                                )}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-200 tabular-nums">
+                                  2 × {ex.minReps}–{ex.maxReps}{ex.repSuffix || ''} reps
+                                </span>
+                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">
+                                  RIR {ex.rir}
+                                </span>
+                                <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-400 flex items-center gap-1 tabular-nums">
+                                  <Icon name="Timer" size={11} />
+                                  {formatTime(ex.restSeconds)}
+                                </span>
+                                <span className="text-[11px] text-zinc-500 tabular-nums">
+                                  ±{formatKg(ex.step)} kg
+                                </span>
+                              </div>
+                            </button>
+
+                            <button
+                              onClick={() =>
+                                setExerciseModal({
+                                  dayIndex: selectedDayIndex,
+                                  exercise: ex,
+                                  tab: 'edit'
+                                })
+                              }
+                              aria-label={`Edit ${ex.name}`}
+                              className="w-9 h-9 rounded-xl bg-zinc-800/70 text-zinc-400 flex items-center justify-center active:bg-zinc-700 shrink-0"
+                            >
+                              <Icon name="SlidersHorizontal" size={15} />
+                            </button>
+                          </div>
+
+                          {/* Coaching Cue */}
+                          {ex.cue && (
+                            <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                              <span className="text-zinc-500 font-semibold">Cue:</span> {ex.cue}
+                            </p>
+                          )}
+
+                          {/* Rolling 2-Session Progression Badge */}
+                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
+                            <div
+                              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${
+                                prog.badgeColor === 'emerald'
+                                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                  : prog.badgeColor === 'amber'
+                                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                                  : prog.badgeColor === 'sky'
+                                  ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
+                                  : 'bg-zinc-800/90 border-zinc-700 text-zinc-300'
+                              }`}
+                            >
+                              <Icon
+                                name={
+                                  prog.badgeColor === 'emerald'
+                                    ? 'TrendingUp'
+                                    : prog.badgeColor === 'amber'
+                                    ? 'ShieldAlert'
+                                    : prog.badgeColor === 'sky'
+                                    ? 'Target'
+                                    : 'Compass'
+                                }
+                                size={13}
+                              />
+                              <span>{prog.badgeText}</span>
+                            </div>
+
+                            {prog.lastSummary && (
+                              <span className="text-[11px] font-medium text-zinc-400 tabular-nums">
+                                {prog.lastSummary}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Dynamic Warm-Up Ramp Pill (First Compound on Power Days) */}
+                          {ex.hasWarmup && warmupRamp && (
+                            <div className="mt-2.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedWarmups((prev) => ({
+                                    ...prev,
+                                    [ex.id]: !prev[ex.id]
+                                  }))
+                                }
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-amber-300 active:scale-[0.98] transition"
+                              >
+                                <Icon name="Flame" size={13} />
+                                <span>Warm-Up Ramp ({formatKg(sets[0].weight)} kg)</span>
+                                <Icon name={warmupOpen ? 'ChevronUp' : 'ChevronDown'} size={14} />
+                              </button>
+
+                              {warmupOpen && (
+                                <div className="mt-2 p-2.5 rounded-xl bg-zinc-950/90 border border-amber-500/25 space-y-2">
+                                  <div className="text-[11px] text-amber-200/80 font-medium tabular-nums flex items-center flex-wrap gap-1.5">
+                                    <span>{formatKg(warmupRamp[0].weight)} kg × {warmupRamp[0].reps}</span>
+                                    <span className="text-zinc-600">→</span>
+                                    <span>{formatKg(warmupRamp[1].weight)} kg × {warmupRamp[1].reps}</span>
+                                    <span className="text-zinc-600">→</span>
+                                    <span>{formatKg(warmupRamp[2].weight)} kg × {warmupRamp[2].reps}</span>
+                                  </div>
+                                  <div className="grid grid-cols-3 gap-1.5">
+                                    {warmupRamp.map((step, wIdx) => {
+                                      const wKey = `${ex.id}-${wIdx}`;
+                                      const checked = !!warmupChecks[wKey];
+                                      return (
+                                        <button
+                                          key={wKey}
+                                          type="button"
+                                          onClick={() =>
+                                            setWarmupChecks((prev) => ({ ...prev, [wKey]: !prev[wKey] }))
+                                          }
+                                          className={`py-2 px-2 rounded-lg border text-center transition ${
+                                            checked
+                                              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                              : 'bg-zinc-900 border-zinc-800 text-zinc-300'
+                                          }`}
+                                        >
+                                          <div className="text-[10px] uppercase tracking-wider text-zinc-500">
+                                            {step.label}
+                                          </div>
+                                          <div className="text-xs font-bold tabular-nums mt-0.5">
+                                            {formatKg(step.weight)} kg × {step.reps}
+                                          </div>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* 2 WORKING SETS ROWS — CHUNKY ONE-HANDED THUMB CONTROLS */}
+                        <div className="border-t border-zinc-800/80 divide-y divide-zinc-800/60 bg-zinc-950/40">
+                          {sets.map((setObj, sIdx) => (
+                            <div
+                              key={sIdx}
+                              className={`px-3 py-2.5 flex items-center gap-2 transition ${
+                                setObj.completed ? 'bg-emerald-500/[0.06]' : ''
+                              }`}
+                            >
+                              {/* Set Label */}
+                              <div className="w-7 text-center shrink-0">
+                                <span
+                                  className={`text-[11px] font-extrabold uppercase ${
+                                    setObj.completed ? 'text-emerald-400' : 'text-zinc-500'
+                                  }`}
+                                >
+                                  S{sIdx + 1}
+                                </span>
+                              </div>
+
+                              {/* Weight Stepper */}
+                              <div className="flex-1 flex items-center bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden min-w-0">
+                                <button
+                                  type="button"
+                                  aria-label="Decrease weight"
+                                  onClick={() => {
+                                    const nextW = Math.max(
+                                      0,
+                                      Number((Number(setObj.weight || 0) - ex.step).toFixed(2))
+                                    );
+                                    updateSet(ex, sIdx, { weight: nextW });
+                                  }}
+                                  className="w-10 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
+                                >
+                                  <Icon name="Minus" size={16} />
+                                </button>
+                                <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
+                                  <input
+                                    type="number"
+                                    inputMode="decimal"
+                                    step="any"
+                                    value={setObj.weight}
+                                    onChange={(e) =>
+                                      updateSet(ex, sIdx, {
+                                        weight: e.target.value === '' ? '' : Number(e.target.value)
+                                      })
+                                    }
+                                    className="w-full bg-transparent text-center text-sm font-bold text-white outline-none tabular-nums"
+                                  />
+                                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-500 -mt-0.5">
+                                    kg
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  aria-label="Increase weight"
+                                  onClick={() => {
+                                    const nextW = Number(
+                                      (Number(setObj.weight || 0) + ex.step).toFixed(2)
+                                    );
+                                    updateSet(ex, sIdx, { weight: nextW });
+                                  }}
+                                  className="w-10 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
+                                >
+                                  <Icon name="Plus" size={16} />
+                                </button>
+                              </div>
+
+                              {/* Reps Stepper */}
+                              <div className="w-[116px] flex items-center bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shrink-0">
+                                <button
+                                  type="button"
+                                  aria-label="Decrease reps"
+                                  onClick={() => {
+                                    const nextR = Math.max(0, Number(setObj.reps || 0) - 1);
+                                    updateSet(ex, sIdx, { reps: nextR });
+                                  }}
+                                  className="w-9 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
+                                >
+                                  <Icon name="Minus" size={15} />
+                                </button>
+                                <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
+                                  <input
+                                    type="number"
+                                    inputMode="numeric"
+                                    value={setObj.reps}
+                                    onChange={(e) =>
+                                      updateSet(ex, sIdx, {
+                                        reps: e.target.value === '' ? '' : Number(e.target.value)
+                                      })
+                                    }
+                                    className="w-full bg-transparent text-center text-sm font-bold text-white outline-none tabular-nums"
+                                  />
+                                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-500 -mt-0.5">
+                                    reps
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  aria-label="Increase reps"
+                                  onClick={() => {
+                                    const nextR = Number(setObj.reps || 0) + 1;
+                                    updateSet(ex, sIdx, { reps: nextR });
+                                  }}
+                                  className="w-9 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
+                                >
+                                  <Icon name="Plus" size={15} />
+                                </button>
+                              </div>
+
+                              {/* 1-Tap Log Set Check Button */}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  unlockAudio();
+                                  updateSet(ex, sIdx, { completed: !setObj.completed });
+                                }}
+                                aria-label={`Log Set ${sIdx + 1}`}
+                                className={`h-11 w-12 rounded-xl flex items-center justify-center font-bold transition active:scale-95 shrink-0 border ${
+                                  setObj.completed
+                                    ? 'bg-emerald-500 border-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20'
+                                    : 'bg-zinc-800/90 border-zinc-700 text-zinc-400 active:bg-zinc-700'
+                                }`}
+                              >
+                                <Icon name="Check" size={20} strokeWidth={2.75} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* ADD EXERCISE & FINISH WORKOUT BUTTONS */}
+                <div className="pt-2 space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setAddExerciseModal(true)}
+                    className="w-full py-3 rounded-2xl bg-zinc-900 border border-dashed border-zinc-700 text-zinc-300 text-sm font-semibold flex items-center justify-center gap-2 active:bg-zinc-800 transition"
+                  >
+                    <Icon name="PlusCircle" size={17} className="text-zinc-400" />
+                    Add Exercise to {currentDay.shortName}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleFinishWorkout}
+                    className={`w-full py-4 rounded-2xl font-extrabold text-base tracking-tight flex items-center justify-center gap-2 shadow-xl transition active:scale-[0.99] ${
+                      workoutStats.completed > 0
+                        ? 'bg-emerald-500 text-zinc-950 shadow-emerald-500/20'
+                        : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                    }`}
+                  >
+                    <Icon name="CheckCheck" size={20} />
+                    Finish & Save Workout ({workoutStats.completed}/{workoutStats.total})
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'progress' && (
+              <ProgressView
+                appState={appState}
+                latestBw={latestBw}
+                onLogBodyweight={handleLogBodyweight}
+                onDeleteBw={(id) =>
+                  setAppState((prev) => ({
+                    ...prev,
+                    bodyweights: prev.bodyweights.filter((b) => b.id !== id)
+                  }))
+                }
+              />
+            )}
+
+            {activeTab === 'history' && (
+              <HistoryView
+                sessions={appState.sessions}
+                onDeleteSession={handleDeleteSession}
+              />
+            )}
+          </main>
+
+          {/* STICKY AUTOMATIC REST TIMER BAR (Positioned above bottom nav with safe clearance) */}
+          {timer && (
+            <div
+              className="fixed left-0 right-0 z-40 px-3"
+              style={{ bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))' }}
+            >
+              <div
+                className={`max-w-xl mx-auto rounded-2xl border shadow-2xl backdrop-blur-xl overflow-hidden animate-slide-up ${
+                  timer.finished
+                    ? 'bg-emerald-950/95 border-emerald-500/60'
+                    : 'bg-zinc-900/95 border-sky-500/40'
+                }`}
+              >
+                {/* Thin progress bar */}
+                <div className="h-1 bg-zinc-800 w-full">
+                  <div
+                    className={`h-full transition-all duration-300 ${
+                      timer.finished ? 'bg-emerald-400' : 'bg-sky-400'
+                    }`}
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.max(0, (timer.remaining / Math.max(1, timer.duration)) * 100)
+                      )}%`
+                    }}
+                  />
+                </div>
+
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (timer.finished) return;
+                        setTimer((prev) => {
+                          if (!prev) return null;
+                          if (prev.paused) {
+                            return {
+                              ...prev,
+                              paused: false,
+                              endTime: Date.now() + prev.remaining * 1000
+                            };
+                          }
+                          return { ...prev, paused: true };
+                        });
+                      }}
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                        timer.finished
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-sky-500/15 text-sky-300'
+                      }`}
+                    >
+                      <Icon
+                        name={timer.finished ? 'BellRing' : timer.paused ? 'Play' : 'Timer'}
+                        size={19}
+                      />
+                    </button>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`text-xl font-black tabular-nums leading-none ${
+                            timer.finished ? 'text-emerald-300' : 'text-white'
+                          }`}
+                        >
+                          {timer.finished ? '0:00' : formatTime(timer.remaining)}
+                        </span>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                          {timer.finished ? 'Ready for Set 2!' : timer.paused ? 'Paused' : 'Resting'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                        {timer.exerciseName}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTimer((prev) => {
+                          if (!prev) return null;
+                          const nextRem = prev.remaining + 30;
+                          return {
+                            ...prev,
+                            duration: Math.max(prev.duration, nextRem),
+                            remaining: nextRem,
+                            endTime: Date.now() + nextRem * 1000,
+                            paused: false,
+                            finished: false
+                          };
+                        })
+                      }
+                      className="h-9 px-2.5 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 active:scale-95 transition"
+                    >
+                      +30s
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTimer((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                remaining: prev.duration,
+                                endTime: Date.now() + prev.duration * 1000,
+                                paused: false,
+                                finished: false
+                              }
+                            : null
+                        )
+                      }
+                      aria-label="Reset timer"
+                      className="h-9 w-9 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-300 flex items-center justify-center active:scale-95 transition"
+                    >
+                      <Icon name="RotateCcw" size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTimer(null)}
+                      aria-label="Dismiss timer"
+                      className="h-9 w-9 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-400 flex items-center justify-center active:scale-95 transition"
+                    >
+                      <Icon name="X" size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* STICKY BOTTOM NAVIGATION WITH SAFE-AREA GESTURE CLEARANCE */}
+          <nav className="fixed bottom-0 left-0 right-0 z-30 bg-[#09090b]/95 backdrop-blur-xl border-t border-zinc-800/80 safe-bottom">
+            <div className="max-w-xl mx-auto px-4 pt-2 flex items-center justify-around">
+              {[
+                { id: 'workout', label: 'Workout', icon: 'Dumbbell' },
+                { id: 'progress', label: 'Relative & BW', icon: 'Activity' },
+                { id: 'history', label: 'History', icon: 'CalendarClock' }
+              ].map((item) => {
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`flex flex-col items-center justify-center py-1 px-5 rounded-xl transition ${
+                      active ? 'text-emerald-400' : 'text-zinc-500 active:text-zinc-300'
+                    }`}
+                  >
+                    <Icon name={item.icon} size={21} strokeWidth={active ? 2.4 : 1.9} />
+                    <span className="text-[11px] font-bold mt-1">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* EXERCISE HISTORY & CUSTOMIZATION MODAL */}
+          {exerciseModal && (
+            <ExerciseModal
+              dayIndex={exerciseModal.dayIndex}
+              exercise={exerciseModal.exercise}
+              initialTab={exerciseModal.tab}
+              sessions={appState.sessions}
+              onClose={() => setExerciseModal(null)}
+              onSave={handleSaveExerciseEdit}
+              onDelete={handleDeleteExercise}
+            />
+          )}
+
+          {/* ADD EXERCISE MODAL */}
+          {addExerciseModal && (
+            <AddExerciseModal
+              dayIndex={selectedDayIndex}
+              dayName={currentDay.name}
+              onClose={() => setAddExerciseModal(false)}
+              onAdd={handleAddExercise}
+            />
+          )}
+
+          {/* SETTINGS & PORTABLE BACKUP MODAL */}
+          {showSettings && (
+            <SettingsModal
+              settings={appState.settings}
+              sessionCount={appState.sessions.length}
+              onUpdateSettings={(patch) =>
+                setAppState((prev) => ({
+                  ...prev,
+                  settings: { ...prev.settings, ...patch }
+                }))
+              }
+              onExport={handleExportBackup}
+              onImport={handleImportBackup}
+              onResetRoutine={() => {
+                setAppState((prev) => ({
+                  ...prev,
+                  routine: DEFAULT_ROUTINE,
+                  activeDrafts: {}
+                }));
+                setShowSettings(false);
+                showToast('Routine restored to default 2-Set PHUL+.', 'info');
+              }}
+              onClose={() => setShowSettings(false)}
+            />
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 6. PROGRESS VIEW: BODYWEIGHT LOGGER + RELATIVE STRENGTH ENGINE
+    // =========================================================================
+    function ProgressView({ appState, latestBw, onLogBodyweight, onDeleteBw }) {
+      const [unit, setUnit] = useState(appState.settings.bwUnit || 'lbs');
+      const [inputVal, setInputVal] = useState(
+        String(convertBw(latestBw.weight, latestBw.unit, appState.settings.bwUnit || 'lbs'))
+      );
+
+      const sortedBw = useMemo(
+        () => [...appState.bodyweights].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO)),
+        [appState.bodyweights]
+      );
+
+      const startBw = sortedBw[0] || latestBw;
+      const startInUnit = convertBw(startBw.weight, startBw.unit, unit);
+      const currentInUnit = convertBw(latestBw.weight, latestBw.unit, unit);
+      const deltaInUnit = Number((currentInUnit - startInUnit).toFixed(1));
+
+      // Key Lifts for Relative Strength (Bench, Squat, RDL, Overhead Press)
+      const keyLifts = useMemo(() => {
+        const list = [];
+        appState.routine.forEach((day) => {
+          day.exercises.forEach((ex) => {
+            if (ex.isKeyLift) list.push(ex);
+          });
+        });
+        return list;
+      }, [appState.routine]);
+
+      // Simple SVG Sparkline points for bodyweight
+      const sparkline = useMemo(() => {
+        if (sortedBw.length < 2) return null;
+        const vals = sortedBw.map((b) => convertBw(b.weight, b.unit, unit));
+        const min = Math.min(...vals) - 1;
+        const max = Math.max(...vals) + 1;
+        const range = Math.max(1, max - min);
+        const w = 300;
+        const h = 72;
+        const pts = vals.map((v, i) => {
+          const x = (i / (vals.length - 1)) * w;
+          const y = h - ((v - min) / range) * (h - 14) - 7;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        return { points: pts.join(' '), w, h };
+      }, [sortedBw, unit]);
+
+      return (
+        <div className="space-y-4">
+          {/* Bodyweight Tracker Card */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-extrabold text-white flex items-center gap-2">
+                  <Icon name="Scale" size={18} className="text-emerald-400" />
+                  Bodyweight Cut Tracker
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Powers your relative strength ratios
+                </p>
+              </div>
+              {/* lbs / kg Toggle */}
+              <div className="flex bg-zinc-950 border border-zinc-800 rounded-xl p-0.5">
+                {['lbs', 'kg'].map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    onClick={() => {
+                      const converted = convertBw(parseFloat(inputVal) || currentInUnit, unit, u);
+                      setUnit(u);
+                      setInputVal(String(converted));
+                    }}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold uppercase transition ${
+                      unit === u ? 'bg-emerald-500 text-zinc-950' : 'text-zinc-400'
+                    }`}
+                  >
+                    {u}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Stats Row */}
+            <div className="grid grid-cols-3 gap-2 mt-3.5">
+              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  Current
+                </div>
+                <div className="text-lg font-black text-white tabular-nums mt-0.5">
+                  {currentInUnit} <span className="text-xs font-semibold text-zinc-400">{unit}</span>
+                </div>
+              </div>
+              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  Start
+                </div>
+                <div className="text-lg font-black text-zinc-300 tabular-nums mt-0.5">
+                  {startInUnit} <span className="text-xs font-semibold text-zinc-500">{unit}</span>
+                </div>
+              </div>
+              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  Change
+                </div>
+                <div
+                  className={`text-lg font-black tabular-nums mt-0.5 ${
+                    deltaInUnit <= 0 ? 'text-emerald-400' : 'text-amber-400'
+                  }`}
+                >
+                  {deltaInUnit > 0 ? `+${deltaInUnit}` : deltaInUnit}{' '}
+                  <span className="text-xs font-semibold">{unit}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Log Form */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                onLogBodyweight(inputVal, unit);
+              }}
+              className="mt-3 flex items-center gap-2"
+            >
+              <div className="flex-1 flex items-center bg-zinc-950 border border-zinc-800 rounded-xl px-3 h-11 focus-within:border-emerald-500/60">
+                <input
+                  type="number"
+                  step="0.1"
+                  inputMode="decimal"
+                  value={inputVal}
+                  onChange={(e) => setInputVal(e.target.value)}
+                  className="flex-1 bg-transparent text-white font-bold text-sm outline-none tabular-nums"
+                  placeholder="Enter weight"
+                />
+                <span className="text-xs font-bold text-zinc-500 uppercase">{unit}</span>
+              </div>
+              <button
+                type="submit"
+                className="h-11 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs tracking-wide active:scale-95 transition shrink-0"
+              >
+                Log BW
+              </button>
+            </form>
+
+            {/* Sparkline Trend */}
+            {sparkline && (
+              <div className="mt-3.5 pt-3 border-t border-zinc-800/80">
+                <div className="text-[11px] font-semibold text-zinc-400 mb-1.5">
+                  Bodyweight Trend ({sortedBw.length} weigh-ins)
+                </div>
+                <svg
+                  viewBox={`0 0 ${sparkline.w} ${sparkline.h}`}
+                  className="w-full h-16 overflow-visible"
+                >
+                  <polyline
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={sparkline.points}
+                  />
+                </svg>
+              </div>
+            )}
+          </div>
+
+          {/* Relative Strength Engine Cards */}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h2 className="text-base font-extrabold text-white flex items-center gap-2">
+                  <Icon name="TrendingUp" size={18} className="text-sky-400" />
+                  Relative Strength (Weight ÷ BW)
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Watch your strength-to-bodyweight ratio climb as you lean out ({formatKg(latestBw.kg)} kg BW).
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              {keyLifts.map((lift) => {
+                const hist = getExerciseHistory(appState.sessions, lift.id);
+                const latestLog = hist[0];
+                const firstLog = hist[hist.length - 1];
+                const workingWeight = latestLog
+                  ? Number(latestLog.sets[0]?.weight || lift.defaultWeight)
+                  : lift.defaultWeight;
+                const workingReps = latestLog ? Number(latestLog.sets[0]?.reps || lift.minReps) : null;
+
+                const currentRatio = latestBw.kg > 0 ? workingWeight / latestBw.kg : 0;
+                const est1RM = workingReps ? workingWeight * (1 + workingReps / 30) : null;
+                const est1RMRatio = est1RM && latestBw.kg > 0 ? est1RM / latestBw.kg : null;
+
+                let ratioDelta = null;
+                if (firstLog && hist.length >= 2 && firstLog.bodyweightKg > 0) {
+                  const firstRatio = Number(firstLog.sets[0]?.weight || 0) / firstLog.bodyweightKg;
+                  ratioDelta = currentRatio - firstRatio;
+                }
+
+                return (
+                  <div
+                    key={lift.id}
+                    className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-white truncate">{lift.name}</div>
+                      <div className="text-xs text-zinc-400 mt-0.5 tabular-nums">
+                        {latestLog ? (
+                          <>
+                            Working: <span className="text-zinc-200 font-semibold">{formatKg(workingWeight)} kg</span> × {workingReps}
+                            {est1RMRatio && (
+                              <span className="text-zinc-500"> • Est 1RM {est1RMRatio.toFixed(2)}× BW</span>
+                            )}
+                          </>
+                        ) : (
+                          <>Default: {formatKg(workingWeight)} kg (not logged yet)</>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <div className="text-lg font-black text-emerald-400 tabular-nums">
+                        {currentRatio.toFixed(2)}×
+                      </div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                        {ratioDelta !== null ? (
+                          <span className={ratioDelta >= 0 ? 'text-emerald-400' : 'text-amber-400'}>
+                            {ratioDelta >= 0 ? '+' : ''}
+                            {ratioDelta.toFixed(2)}× BW
+                          </span>
+                        ) : (
+                          'of BW'
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Recent Bodyweight Entries */}
+          {sortedBw.length > 0 && (
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">
+                Recent Weigh-Ins
+              </h3>
+              <div className="divide-y divide-zinc-800/70">
+                {[...sortedBw]
+                  .reverse()
+                  .slice(0, 8)
+                  .map((b) => (
+                    <div key={b.id} className="py-2 flex items-center justify-between text-sm">
+                      <span className="text-zinc-400 text-xs">{formatShortDate(b.dateISO)}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-bold text-zinc-100 tabular-nums">
+                          {b.weight} {b.unit}
+                          <span className="text-xs text-zinc-500 font-normal ml-1.5">
+                            ({bwToKg(b.weight, b.unit).toFixed(1)} kg)
+                          </span>
+                        </span>
+                        {sortedBw.length > 1 && (
+                          <button
+                            onClick={() => onDeleteBw(b.id)}
+                            className="text-zinc-600 active:text-red-400 p-1"
+                            aria-label="Delete weigh-in"
+                          >
+                            <Icon name="Trash2" size={14} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 7. WORKOUT HISTORY VIEW
+    // =========================================================================
+    function HistoryView({ sessions, onDeleteSession }) {
+      const reversed = useMemo(() => [...sessions].reverse(), [sessions]);
+
+      if (reversed.length === 0) {
+        return (
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center mx-auto mb-3">
+              <Icon name="CalendarClock" size={24} />
+            </div>
+            <h2 className="text-base font-bold text-white">No Saved Workouts Yet</h2>
+            <p className="text-xs text-zinc-400 mt-1 max-w-xs mx-auto leading-relaxed">
+              Complete your sets on the Workout tab and tap <strong className="text-zinc-200">Finish & Save Workout</strong> to activate the rolling 2-session progression engine.
+            </p>
+          </div>
+        );
+      }
+
+      return (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="text-sm font-extrabold text-zinc-300 uppercase tracking-wider">
+              Completed Sessions ({reversed.length})
+            </h2>
+          </div>
+          {reversed.map((sess) => (
+            <div
+              key={sess.id}
+              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-extrabold text-white">{sess.dayName}</h3>
+                  <p className="text-xs text-zinc-400 mt-0.5 tabular-nums">
+                    {new Date(sess.dateISO).toLocaleDateString(undefined, {
+                      weekday: 'short',
+                      month: 'short',
+                      day: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit'
+                    })}
+                    {sess.bodyweightKg ? ` • BW ${sess.bodyweightKg} kg` : ''}
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    if (window.confirm('Delete this saved session?')) {
+                      onDeleteSession(sess.id);
+                    }
+                  }}
+                  aria-label="Delete session"
+                  className="p-2 rounded-lg text-zinc-500 active:text-red-400 active:bg-zinc-800"
+                >
+                  <Icon name="Trash2" size={15} />
+                </button>
+              </div>
+
+              <div className="border-t border-zinc-800/80 pt-2 space-y-1.5">
+                {sess.exercises.map((ex, i) => (
+                  <div
+                    key={`${sess.id}-${i}`}
+                    className="flex items-center justify-between text-xs gap-2"
+                  >
+                    <span className="text-zinc-300 font-medium truncate">{ex.name}</span>
+                    <span className="text-zinc-400 tabular-nums shrink-0 font-semibold">
+                      {ex.sets
+                        .map((s) => `${formatKg(s.weight)}×${s.reps}`)
+                        .join('  |  ')}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8. EXERCISE HISTORY & CUSTOMIZATION MODAL
+    // =========================================================================
+    function ExerciseModal({ dayIndex, exercise, initialTab, sessions, onClose, onSave, onDelete }) {
+      const [tab, setTab] = useState(initialTab || 'history');
+      const [form, setForm] = useState({ ...exercise });
+      const history = useMemo(() => getExerciseHistory(sessions, exercise.id), [sessions, exercise.id]);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        onSave(dayIndex, {
+          ...form,
+          minReps: Math.max(1, Number(form.minReps) || 4),
+          maxReps: Math.max(Number(form.minReps) || 4, Number(form.maxReps) || 8),
+          step: Math.max(0.5, Number(form.step) || 2.5),
+          defaultWeight: Math.max(0, Number(form.defaultWeight) || 0),
+          restSeconds: Math.max(30, Number(form.restSeconds) || 120)
+        });
+      };
+
+      return (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-lg bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden animate-slide-up safe-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="px-4 pt-4 pb-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="text-base font-extrabold text-white truncate">{exercise.name}</h3>
+                <p className="text-xs text-zinc-400">2 Working Sets • RIR {exercise.rir}</p>
+              </div>
+              <button
+                onClick={onClose}
+                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0"
+              >
+                <Icon name="X" size={18} />
+              </button>
+            </div>
+
+            {/* Mode Switcher */}
+            <div className="px-4 pt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setTab('history')}
+                className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
+                  tab === 'history'
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-zinc-800 text-zinc-400'
+                }`}
+              >
+                Recent History ({history.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('edit')}
+                className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
+                  tab === 'edit'
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-zinc-800 text-zinc-400'
+                }`}
+              >
+                Customize / Swap
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-4 overflow-y-auto flex-1">
+              {tab === 'history' ? (
+                <div className="space-y-2.5">
+                  <div className="text-xs text-zinc-400 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2.5">
+                    Rolling Progression strictly evaluates your <strong className="text-emerald-300">Last 2 Sessions</strong> so fat loss never penalizes you against old heavier-BW PRs.
+                  </div>
+                  {history.length === 0 ? (
+                    <p className="text-sm text-zinc-500 text-center py-6">
+                      No sessions logged for this exercise yet.
+                    </p>
+                  ) : (
+                    history.slice(0, 10).map((h, i) => (
+                      <div
+                        key={h.sessionId}
+                        className={`p-3 rounded-xl border flex items-center justify-between ${
+                          i < 2
+                            ? 'bg-zinc-950 border-emerald-500/30'
+                            : 'bg-zinc-950/50 border-zinc-800/80 opacity-75'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold text-white">
+                              {formatShortDate(h.dateISO)}
+                            </span>
+                            {i < 2 && (
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                                Active Window
+                              </span>
+                            )}
+                          </div>
+                          {h.bodyweightKg > 0 && (
+                            <div className="text-[11px] text-zinc-500 tabular-nums mt-0.5">
+                              BW: {h.bodyweightKg} kg • Ratio:{' '}
+                              {(Number(h.sets[0]?.weight || 0) / h.bodyweightKg).toFixed(2)}×
+                            </div>
+                          )}
+                        </div>
+                        <div className="text-right tabular-nums text-xs font-bold text-zinc-200 space-y-0.5">
+                          {h.sets.map((s, si) => (
+                            <div key={si}>
+                              S{si + 1}: {formatKg(s.weight)} kg × {s.reps}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-3">
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400">Exercise Name</label>
+                    <input
+                      type="text"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none focus:border-emerald-500"
+                      required
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="text-xs font-bold text-zinc-400">Min Target Reps</label>
+                      <input
+                        type="number"
+                        value={form.minReps}
+                        onChange={(e) => setForm({ ...form, minReps: e.target.value })}
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-zinc-400">Max Target Reps</label>
+                      <input
+                        type="number"
+                        value={form.maxReps}
+                        onChange={(e) => setForm({ ...form, maxReps: e.target.value })}
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="text-xs font-bold text-zinc-400">Step (kg)</label>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={form.step}
+                        onChange={(e) => setForm({ ...form, step: e.target.value })}
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-zinc-400">Default (kg)</label>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={form.defaultWeight}
+                        onChange={(e) => setForm({ ...form, defaultWeight: e.target.value })}
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-zinc-400">Rest (sec)</label>
+                      <select
+                        value={form.restSeconds}
+                        onChange={(e) => setForm({ ...form, restSeconds: Number(e.target.value) })}
+                        className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                      >
+                        <option value={90}>1:30 (90s)</option>
+                        <option value={120}>2:00 (120s)</option>
+                        <option value={150}>2:30 (150s)</option>
+                        <option value={180}>3:00 (180s)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400">Coaching Cue</label>
+                    <input
+                      type="text"
+                      value={form.cue}
+                      onChange={(e) => setForm({ ...form, cue: e.target.value })}
+                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between py-1">
+                    <label className="text-xs font-semibold text-zinc-300">
+                      Show Dynamic Warm-Up Ramp
+                    </label>
+                    <input
+                      type="checkbox"
+                      checked={!!form.hasWarmup}
+                      onChange={(e) => setForm({ ...form, hasWarmup: e.target.checked })}
+                      className="w-5 h-5 accent-emerald-500"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm(`Remove "${exercise.name}" from this day?`)) {
+                          onDelete(dayIndex, exercise.id);
+                        }
+                      }}
+                      className="h-11 px-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-bold"
+                    >
+                      Remove
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 h-11 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-sm"
+                    >
+                      Save Changes
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 9. ADD EXERCISE MODAL
+    // =========================================================================
+    function AddExerciseModal({ dayIndex, dayName, onClose, onAdd }) {
+      const [name, setName] = useState('');
+      const [minReps, setMinReps] = useState(8);
+      const [maxReps, setMaxReps] = useState(12);
+      const [step, setStep] = useState(2.5);
+      const [defaultWeight, setDefaultWeight] = useState(30);
+      const [restSeconds, setRestSeconds] = useState(120);
+      const [rir, setRir] = useState('0–1');
+      const [cue, setCue] = useState('');
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!name.trim()) return;
+        onAdd(dayIndex, {
+          id: `custom-${Date.now()}`,
+          name: name.trim(),
+          sets: 2,
+          minReps: Number(minReps) || 8,
+          maxReps: Number(maxReps) || 12,
+          step: Number(step) || 2.5,
+          defaultWeight: Number(defaultWeight) || 0,
+          rir,
+          restSeconds: Number(restSeconds) || 120,
+          hasWarmup: false,
+          isKeyLift: false,
+          repSuffix: '',
+          cue: cue.trim() || 'Controlled eccentric; focus on full stretch.'
+        });
+      };
+
+      return (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-lg bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-4 animate-slide-up safe-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+              <h3 className="text-base font-extrabold text-white">Add Exercise • {dayName}</h3>
+              <button
+                onClick={onClose}
+                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center"
+              >
+                <Icon name="X" size={18} />
+              </button>
+            </div>
+            <form onSubmit={handleSubmit} className="space-y-3 mt-3">
+              <div>
+                <label className="text-xs font-bold text-zinc-400">Exercise Name</label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g., Cable Face Pull"
+                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none focus:border-emerald-500"
+                  required
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="text-xs font-bold text-zinc-400">Min Reps</label>
+                  <input
+                    type="number"
+                    value={minReps}
+                    onChange={(e) => setMinReps(e.target.value)}
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-zinc-400">Max Reps</label>
+                  <input
+                    type="number"
+                    value={maxReps}
+                    onChange={(e) => setMaxReps(e.target.value)}
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="text-xs font-bold text-zinc-400">Step (kg)</label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={step}
+                    onChange={(e) => setStep(e.target.value)}
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-zinc-400">Start (kg)</label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={defaultWeight}
+                    onChange={(e) => setDefaultWeight(e.target.value)}
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-zinc-400">Rest</label>
+                  <select
+                    value={restSeconds}
+                    onChange={(e) => setRestSeconds(Number(e.target.value))}
+                    className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  >
+                    <option value={90}>1:30</option>
+                    <option value={120}>2:00</option>
+                    <option value={150}>2:30</option>
+                    <option value={180}>3:00</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="text-xs font-bold text-zinc-400">Cue (optional)</label>
+                <input
+                  type="text"
+                  value={cue}
+                  onChange={(e) => setCue(e.target.value)}
+                  placeholder="Form reminder..."
+                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full h-12 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-sm mt-1"
+              >
+                Add Exercise (2 Sets)
+              </button>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 10. SETTINGS & PORTABLE BACKUP MODAL
+    // =========================================================================
+    function SettingsModal({
+      settings,
+      sessionCount,
+      onUpdateSettings,
+      onExport,
+      onImport,
+      onResetRoutine,
+      onClose
+    }) {
+      const fileInputRef = useRef(null);
+
+      return (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-md bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-4 space-y-4 animate-slide-up safe-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2.5 border-b border-zinc-800">
+              <div>
+                <h3 className="text-base font-extrabold text-white">Settings & Backup</h3>
+                <p className="text-xs text-zinc-400">
+                  100% Local-First • Private per device ({sessionCount} sessions saved)
+                </p>
+              </div>
+              <button
+                onClick={onClose}
+                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center"
+              >
+                <Icon name="X" size={18} />
+              </button>
+            </div>
+
+            {/* Portable JSON Backup */}
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Portable Data Backup
+              </div>
+              <button
+                type="button"
+                onClick={onExport}
+                className="w-full h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
+              >
+                <Icon name="Download" size={17} />
+                Export Backup (.json)
+              </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={onImport}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full h-12 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
+              >
+                <Icon name="Upload" size={17} />
+                Import Backup (.json)
+              </button>
+            </div>
+
+            {/* Timer Alerts */}
+            <div className="space-y-2.5 pt-2 border-t border-zinc-800">
+              <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Rest Timer Alerts
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-zinc-200 font-medium">Gentle Audio Chime at 0:00</span>
+                <input
+                  type="checkbox"
+                  checked={!!settings.soundEnabled}
+                  onChange={(e) => {
+                    unlockAudio();
+                    onUpdateSettings({ soundEnabled: e.target.checked });
+                  }}
+                  className="w-5 h-5 accent-emerald-500"
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-zinc-200 font-medium">Haptic Vibration at 0:00</span>
+                <input
+                  type="checkbox"
+                  checked={!!settings.vibrateEnabled}
+                  onChange={(e) => onUpdateSettings({ vibrateEnabled: e.target.checked })}
+                  className="w-5 h-5 accent-emerald-500"
+                />
+              </div>
+            </div>
+
+            {/* PWA Install Tip */}
+            <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-400 leading-relaxed">
+              <strong className="text-zinc-200">Install as App:</strong> On iPhone Safari tap{' '}
+              <span className="text-zinc-200 font-semibold">Share → Add to Home Screen</span>. On Android Chrome tap{' '}
+              <span className="text-zinc-200 font-semibold">Menu → Install App</span>. Family members sharing this link keep completely separate private logs on their own phones.
+            </div>
+
+            {/* Restore Default Routine */}
+            <button
+              type="button"
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Reset exercise list back to the original 4-day 2-Set PHUL+ template? Your saved workout history and bodyweights will be kept.'
+                  )
+                ) {
+                  onResetRoutine();
+                }
+              }}
+              className="w-full py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs font-semibold active:text-amber-300"
+            >
+              Restore Default 2-Set PHUL+ Routine
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // Mount React App
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('PHUL+ Offline Ready:', reg.scope))
+          .catch((err) => console.warn('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>  
+</body>
+</html>
