@@ -1,8 +1,9 @@
-const CACHE_NAME = 'phul-plus-2set-v1';
+const CACHE_NAME = 'phul-plus-2set-v1.1';
 
 const APP_SHELL = [
   './',
-  './index.html'
+  './index.html',
+  './manifest.json'
 ];
 
 // Scripts loaded with crossorigin="anonymous" in index.html
@@ -18,14 +19,12 @@ const NOCORS_CDNS = [
   'https://cdn.tailwindcss.com'
 ];
 
-// 1. INSTALL: Pre-cache app shell & CDN libraries
+// 1. INSTALL: Pre-cache app shell, manifest & CDN libraries
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Cache local app files first
       await cache.addAll(APP_SHELL);
 
-      // Pre-cache CORS CDN scripts
       await Promise.allSettled(
         CORS_CDNS.map(async (url) => {
           const res = await fetch(new Request(url, { mode: 'cors', redirect: 'follow' }));
@@ -33,7 +32,6 @@ self.addEventListener('install', (event) => {
         })
       );
 
-      // Pre-cache non-CORS CDN scripts (Tailwind)
       await Promise.allSettled(
         NOCORS_CDNS.map(async (url) => {
           const res = await fetch(new Request(url, { mode: 'no-cors', redirect: 'follow' }));
@@ -65,9 +63,8 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(event.request);
+      const cached = await cache.match(event.request, { ignoreSearch: true });
 
-      // Background network update (never blocks offline/weak-signal launch)
       const networkFetch = fetch(event.request)
         .then((response) => {
           if (response && (response.ok || response.type === 'opaque')) {
@@ -77,17 +74,14 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => null);
 
-      // Serve cached asset immediately if available
       if (cached) {
         event.waitUntil(networkFetch);
         return cached;
       }
 
-      // First-time load fallback
       const networkResponse = await networkFetch;
       if (networkResponse) return networkResponse;
 
-      // Offline navigation fallback
       if (event.request.mode === 'navigate') {
         return cache.match('./index.html');
       }
