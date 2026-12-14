@@ -10,14 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PHUL+ 2-Set" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#09090b" />
-  <meta name="description" content="Fast, offline-first 4-day 2-Set PHUL+ workout tracker built for strength retention during fat loss." />
+  <meta id="theme-color-meta" name="theme-color" content="#09090b" />
+  <meta name="description" content="Fast, offline-first 2-Set workout tracker built for strength retention during fat loss." />
 
   <!-- Embedded SVG App Icon (Data URI) -->
   <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='20' y='20' width='472' height='472' rx='96' fill='none' stroke='%2310b981' stroke-width='16' stroke-opacity='0.35'/%3E%3Cg fill='none' stroke='%2310b981' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='118' y1='256' x2='394' y2='256'/%3E%3Crect x='76' y='184' width='42' height='144' rx='14' fill='%2310b981'/%3E%3Crect x='134' y='148' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='334' y='148' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='394' y='184' width='42' height='144' rx='14' fill='%2310b981'/%3E%3C/g%3E%3Ctext x='256' y='444' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='56' fill='%23fafafa' letter-spacing='4'%3E2-SET PHUL+%3C/text%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%2309090b'/%3E%3Cg fill='none' stroke='%2310b981' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='118' y1='236' x2='394' y2='236'/%3E%3Crect x='76' y='164' width='42' height='144' rx='14' fill='%2310b981'/%3E%3Crect x='134' y='128' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='334' y='128' width='44' height='216' rx='14' fill='%2310b981'/%3E%3Crect x='394' y='164' width='42' height='144' rx='14' fill='%2310b981'/%3E%3C/g%3E%3Ctext x='256' y='430' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='54' fill='%23fafafa' letter-spacing='3'%3E2-SET PHUL+%3C/text%3E%3C/svg%3E" />
 
-  <!-- Inline Web App Manifest -->
+  <!-- Web App Manifest -->
   <link rel="manifest" href="./manifest.json" />
 
   <!-- Tailwind CSS via CDN -->
@@ -45,16 +45,17 @@
 
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
       --sal: env(safe-area-inset-left, 0px);
       --sar: env(safe-area-inset-right, 0px);
     }
+    html.dark {
+      color-scheme: dark;
+    }
 
     html, body {
-      background-color: #09090b;
-      color: #fafafa;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -62,12 +63,10 @@
       touch-action: manipulation;
     }
 
-    /* Prevent double-tap zoom on gym buttons */
     button, input, select {
       touch-action: manipulation;
     }
 
-    /* Hide spin buttons on numeric inputs */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -103,7 +102,7 @@
     }
   </style>
 </head>
-<body class="bg-[#09090b] text-zinc-50 min-h-screen selection:bg-emerald-500/30">
+<body class="bg-zinc-100 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-50 min-h-screen selection:bg-emerald-500/30 transition-colors duration-150">
   <div id="root"></div>
 
   <!-- Generate crisp 180x180 PNG apple-touch-icon dynamically for iOS home-screen polish -->
@@ -117,11 +116,9 @@
         if (!ctx) return;
         ctx.fillStyle = '#09090b';
         ctx.fillRect(0, 0, 180, 180);
-        // Subtle emerald border glow
         ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
         ctx.lineWidth = 6;
         ctx.strokeRect(8, 8, 164, 164);
-        // Barbell graphic
         ctx.fillStyle = '#10b981';
         ctx.strokeStyle = '#10b981';
         ctx.lineWidth = 10;
@@ -184,15 +181,16 @@
     };
 
     // =========================================================================
-    // 2. PRE-LOADED 4-DAY "2-SET PHUL+" ROUTINE (COMPLETE — ALL 29 EXERCISES)
+    // 2. PRE-LOADED 4-DAY "2-SET PHUL+" ROUTINE (ALL 29 EXERCISES)
     // =========================================================================
     const STORAGE_KEY = 'phul_plus_2set_data_v1';
+    const DEFAULT_PROGRAM_TITLE = '2-Set PHUL+';
 
     const DEFAULT_ROUTINE = [
       {
         dayIndex: 0,
         id: 'day-1',
-        shortName: 'D1 Upper Pwr',
+        shortName: 'Upper Pwr',
         name: 'Day 1: Upper Power',
         scheduleHint: 'Mon',
         focus: 'Heavy Upper Compounds • 2 Working Sets',
@@ -322,7 +320,7 @@
       {
         dayIndex: 1,
         id: 'day-2',
-        shortName: 'D2 Lower Pwr',
+        shortName: 'Lower Pwr',
         name: 'Day 2: Lower Power',
         scheduleHint: 'Tue',
         focus: 'Heavy Squats & Hinge • 2 Working Sets',
@@ -422,7 +420,7 @@
       {
         dayIndex: 2,
         id: 'day-3',
-        shortName: 'D3 Upper Hyp',
+        shortName: 'Upper Hyp',
         name: 'Day 3: Upper Hypertrophy',
         scheduleHint: 'Thu',
         focus: 'Upper Volume & Stretch • 2 Working Sets',
@@ -567,7 +565,7 @@
       {
         dayIndex: 3,
         id: 'day-4',
-        shortName: 'D4 Lower Hyp',
+        shortName: 'Lower Hyp',
         name: 'Day 4: Lower Hypertrophy',
         scheduleHint: 'Fri',
         focus: 'Quad Bias, Unilateral & Isolations • 2 Working Sets',
@@ -667,11 +665,14 @@
     ];
 
     const getInitialState = () => ({
-      version: 1,
+      version: 2,
+      programTitle: DEFAULT_PROGRAM_TITLE,
+      splitType: 'phul', // 'phul' | 'custom'
       routine: DEFAULT_ROUTINE,
       sessions: [],
-      activeDrafts: {}, // { [dayId]: { [exerciseId]: [{ weight, reps, completed }, { weight, reps, completed }] } }
+      activeDrafts: {},
       nextDayIndex: 0,
+      startingBwConfigured: false,
       bodyweights: [
         {
           id: 'bw-initial',
@@ -681,6 +682,7 @@
         }
       ],
       settings: {
+        theme: 'dark', // 'dark' | 'light'
         bwUnit: 'lbs',
         soundEnabled: true,
         vibrateEnabled: true
@@ -696,12 +698,8 @@
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new AudioCtx();
-        }
-        if (sharedAudioCtx.state === 'suspended') {
-          sharedAudioCtx.resume();
-        }
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
       } catch (e) {}
     }
 
@@ -713,7 +711,7 @@
         if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
 
         const now = sharedAudioCtx.currentTime;
-        const freqs = [587.33, 880]; // D5 -> A5 warm gentle chime
+        const freqs = [587.33, 880];
         freqs.forEach((freq, idx) => {
           const osc = sharedAudioCtx.createOscillator();
           const gain = sharedAudioCtx.createGain();
@@ -771,7 +769,6 @@
       });
     }
 
-    // Dynamic Warm-Up Ramp rounded to nearest 2.5 kg (matches 80 kg => 20x8, 50x4, 65x2)
     function computeWarmupRamp(workingWeight) {
       const w = Math.max(20, Number(workingWeight) || 20);
       const roundUp25 = (val) => Math.max(20, Math.ceil(val / 2.5) * 2.5);
@@ -784,7 +781,6 @@
       ];
     }
 
-    // Extract history for a specific exercise (newest first)
     function getExerciseHistory(sessions, exerciseId) {
       const logs = [];
       for (let i = sessions.length - 1; i >= 0; i--) {
@@ -804,11 +800,10 @@
 
     /**
      * ROLLING-WINDOW PROGRESSION ENGINE (STRICTLY LAST 2 SESSIONS ONLY)
-     * Never compares to stale all-time PRs from heavier bodyweights.
      */
     function evaluateProgression(exercise, sessions) {
       const allHistory = getExerciseHistory(sessions, exercise.id);
-      const lastTwo = allHistory.slice(0, 2); // Strictly last 2 sessions
+      const lastTwo = allHistory.slice(0, 2);
 
       if (lastTwo.length === 0) {
         return {
@@ -832,11 +827,8 @@
       const s2Reps = Number(s2.reps);
       const lastSummary = `Last: ${formatKg(prevWeight)} kg × ${s1Reps}, ${s2Reps}`;
 
-      // 1. Check Smart Rollback (Amber — No Shame):
-      // Trigger A: Set 1 dropped below minimum target rep floor
       const droppedBelowFloor = s1Reps < exercise.minReps;
 
-      // Trigger B: Reps declined across 2 consecutive sessions (prev vs prev2 at >= same weight)
       let declinedTwoSessions = false;
       if (prev2 && prev2.sets && prev2.sets.length >= 1) {
         const p2s1 = prev2.sets[0];
@@ -844,7 +836,6 @@
         const p2Weight = Number(p2s1.weight);
         const p2Total = Number(p2s1.reps) + Number(p2s2.reps);
         const p1Total = s1Reps + s2Reps;
-        // Same or lower weight yet Set 1 dropped AND total reps fell by >= 2 across the 2 sessions
         if (prevWeight <= p2Weight && s1Reps < Number(p2s1.reps) && p1Total <= p2Total - 2) {
           declinedTwoSessions = true;
         }
@@ -866,8 +857,6 @@
         };
       }
 
-      // 2. Check Progress Up (Green Badge):
-      // Set 1 hit top of target rep range AND Set 2 within 2–3 reps of Set 1
       const allowedDrop = exercise.maxReps <= 8 ? 2 : 3;
       const hitTopRange = s1Reps >= exercise.maxReps && s2Reps >= (s1Reps - allowedDrop);
 
@@ -884,7 +873,6 @@
         };
       }
 
-      // 3. Hold & Build (Blue/Neutral Badge):
       return {
         status: 'hold',
         badgeColor: 'sky',
@@ -937,13 +925,11 @@
       const input = rawInput.trim().toLowerCase();
       if (!input) return { error: 'Type something like "bench 80 5, 4" or "squat 110 6 5".' };
 
-      // Extract all numeric tokens (supports decimals like 82.5)
       const numMatches = input.match(/\d+(?:\.\d+)?/g);
       if (!numMatches || numMatches.length < 2) {
         return { error: 'Include exercise + weight & reps (e.g., "bench 80 5, 4").' };
       }
 
-      // Extract text part before first number (or all non-numeric words)
       const firstNumIdx = input.search(/\d/);
       const nameQuery = (firstNumIdx > 0 ? input.slice(0, firstNumIdx) : input.replace(/\d+(?:\.\d+)?/g, ''))
         .replace(/[^a-z\s-]/g, ' ')
@@ -956,8 +942,6 @@
       }
 
       const queryTokens = nameQuery.split(' ').filter(Boolean);
-
-      // Score every exercise on the current day
       let bestEx = null;
       let bestScore = 0;
 
@@ -971,12 +955,10 @@
 
         queryTokens.forEach((qt) => {
           if (qt.length < 2) return;
-          // Direct token match
           if (exTokens.some((et) => et === qt)) score += 6;
           else if (exTokens.some((et) => et.startsWith(qt) || qt.startsWith(et))) score += 4;
           else if (exClean.includes(qt)) score += 3;
 
-          // Alias match
           const aliases = ALIAS_MAP[qt];
           if (aliases && aliases.some((a) => exLower.includes(a))) {
             score += 5;
@@ -1003,7 +985,6 @@
         rep1 = Math.round(nums[1]);
         rep2 = Math.round(nums[2]);
       } else if (nums.length === 2) {
-        // Two numbers: if exercise defaultWeight is 0 (e.g. Ab Wheel), treat as rep1, rep2; else weight + rep1 (mirror to rep2)
         if (bestEx.defaultWeight === 0) {
           weight = 0;
           rep1 = Math.round(nums[0]);
@@ -1015,16 +996,186 @@
         }
       }
 
-      return {
-        exercise: bestEx,
-        weight,
-        rep1,
-        rep2
-      };
+      return { exercise: bestEx, weight, rep1, rep2 };
     }
 
     // =========================================================================
-    // 5. MAIN APPLICATION COMPONENT
+    // 5. ISOLATED REST TIMER BAR (Prevents root App re-renders during countdown)
+    // =========================================================================
+    function RestTimerBar({ timer, setTimer, soundEnabled, vibrateEnabled }) {
+      const [nowMs, setNowMs] = useState(() => Date.now());
+
+      useEffect(() => {
+        if (!timer || timer.paused || timer.finished) return;
+        const interval = setInterval(() => {
+          const current = Date.now();
+          setNowMs(current);
+          const left = Math.max(0, (timer.endTime - current) / 1000);
+          if (left <= 0) {
+            setTimer((prev) => (prev ? { ...prev, remaining: 0, finished: true } : null));
+            if (soundEnabled) playRestChime();
+            if (vibrateEnabled && navigator.vibrate) {
+              navigator.vibrate([180, 90, 180]);
+            }
+          }
+        }, 250);
+        return () => clearInterval(interval);
+      }, [timer?.paused, timer?.finished, timer?.endTime, soundEnabled, vibrateEnabled, setTimer]);
+
+      if (!timer) return null;
+
+      const liveRemaining = timer.finished
+        ? 0
+        : timer.paused
+        ? timer.remaining
+        : Math.max(0, (timer.endTime - nowMs) / 1000);
+
+      return (
+        <div
+          className="fixed left-0 right-0 z-40 px-3"
+          style={{ bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))' }}
+        >
+          <div
+            className={`max-w-xl mx-auto rounded-2xl border shadow-2xl backdrop-blur-xl overflow-hidden animate-slide-up ${
+              timer.finished
+                ? 'bg-emerald-50/95 dark:bg-emerald-950/95 border-emerald-500/60'
+                : 'bg-white/95 dark:bg-zinc-900/95 border-sky-500/50'
+            }`}
+          >
+            <div className="h-1 bg-zinc-200 dark:bg-zinc-800 w-full">
+              <div
+                className={`h-full transition-all duration-300 ${
+                  timer.finished ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-sky-500 dark:bg-sky-400'
+                }`}
+                style={{
+                  width: `${Math.min(
+                    100,
+                    Math.max(0, (liveRemaining / Math.max(1, timer.duration)) * 100)
+                  )}%`
+                }}
+              />
+            </div>
+
+            <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div className="min-w-0 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (timer.finished) return;
+                    const current = Date.now();
+                    setNowMs(current);
+                    setTimer((prev) => {
+                      if (!prev) return null;
+                      if (prev.paused) {
+                        return {
+                          ...prev,
+                          paused: false,
+                          endTime: current + prev.remaining * 1000
+                        };
+                      }
+                      const rem = Math.max(0, (prev.endTime - current) / 1000);
+                      return { ...prev, paused: true, remaining: rem };
+                    });
+                  }}
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    timer.finished
+                      ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                  }`}
+                >
+                  <Icon
+                    name={timer.finished ? 'BellRing' : timer.paused ? 'Play' : 'Timer'}
+                    size={19}
+                  />
+                </button>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`text-xl font-black tabular-nums leading-none ${
+                        timer.finished
+                          ? 'text-emerald-700 dark:text-emerald-300'
+                          : 'text-zinc-900 dark:text-white'
+                      }`}
+                    >
+                      {timer.finished ? '0:00' : formatTime(liveRemaining)}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      {timer.finished ? 'Ready for Set 2!' : timer.paused ? 'Paused' : 'Resting'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate mt-0.5">
+                    {timer.exerciseName}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = Date.now();
+                    setNowMs(current);
+                    setTimer((prev) => {
+                      if (!prev) return null;
+                      const base = prev.finished
+                        ? 0
+                        : prev.paused
+                        ? prev.remaining
+                        : Math.max(0, (prev.endTime - current) / 1000);
+                      const nextRem = base + 30;
+                      return {
+                        ...prev,
+                        duration: Math.max(prev.duration, nextRem),
+                        remaining: nextRem,
+                        endTime: current + nextRem * 1000,
+                        paused: false,
+                        finished: false
+                      };
+                    });
+                  }}
+                  className="h-9 px-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-xs font-bold text-zinc-800 dark:text-zinc-200 active:scale-95 transition"
+                >
+                  +30s
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = Date.now();
+                    setNowMs(current);
+                    setTimer((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            remaining: prev.duration,
+                            endTime: current + prev.duration * 1000,
+                            paused: false,
+                            finished: false
+                          }
+                        : null
+                    );
+                  }}
+                  aria-label="Reset timer"
+                  className="h-9 w-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 flex items-center justify-center active:scale-95 transition"
+                >
+                  <Icon name="RotateCcw" size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTimer(null)}
+                  aria-label="Dismiss timer"
+                  className="h-9 w-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 flex items-center justify-center active:scale-95 transition"
+                >
+                  <Icon name="X" size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 6. MAIN APPLICATION COMPONENT
     // =========================================================================
     function App() {
       const [appState, setAppState] = useState(() => {
@@ -1032,11 +1183,16 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.routine) && parsed.routine.length === 4) {
+            if (parsed && Array.isArray(parsed.routine) && parsed.routine.length >= 1) {
+              const base = getInitialState();
               return {
-                ...getInitialState(),
+                ...base,
                 ...parsed,
-                settings: { ...getInitialState().settings, ...(parsed.settings || {}) }
+                startingBwConfigured:
+                  parsed.startingBwConfigured !== undefined
+                    ? parsed.startingBwConfigured
+                    : (parsed.sessions?.length > 0 || parsed.bodyweights?.length > 1),
+                settings: { ...base.settings, ...(parsed.settings || {}) }
               };
             }
           }
@@ -1047,20 +1203,29 @@
       });
 
       const [activeTab, setActiveTab] = useState('workout'); // 'workout' | 'progress' | 'history'
-      const [selectedDayIndex, setSelectedDayIndex] = useState(() => appState.nextDayIndex || 0);
+      const [selectedDayIndex, setSelectedDayIndex] = useState(() =>
+        Math.min(appState.nextDayIndex || 0, Math.max(0, appState.routine.length - 1))
+      );
       const [quickInput, setQuickInput] = useState('');
       const [isListening, setIsListening] = useState(false);
       const [toast, setToast] = useState(null);
       const [expandedWarmups, setExpandedWarmups] = useState({});
       const [warmupChecks, setWarmupChecks] = useState({});
       const [showSettings, setShowSettings] = useState(false);
-      const [exerciseModal, setExerciseModal] = useState(null); // { dayIndex, exercise, tab: 'history' | 'edit' }
+      const [showSplitBuilder, setShowSplitBuilder] = useState(false);
+      const [exerciseModal, setExerciseModal] = useState(null);
       const [addExerciseModal, setAddExerciseModal] = useState(false);
+      const [timer, setTimer] = useState(null);
 
-      // Rest Timer state (timestamp-based so screen lock never drifts)
-      const [timer, setTimer] = useState(null); // { exerciseName, duration, endTime, remaining, paused, finished }
+      // Sync Dark / Light theme class & mobile status bar theme-color
+      useEffect(() => {
+        const isDark = appState.settings.theme !== 'light';
+        document.documentElement.classList.toggle('dark', isDark);
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#f4f4f5');
+      }, [appState.settings.theme]);
 
-      // Persist to localStorage whenever appState changes
+      // Persist to localStorage
       useEffect(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -1069,31 +1234,19 @@
         }
       }, [appState]);
 
-      // Toast helper
+      // Keep selectedDayIndex within valid bounds when routine days change
+      useEffect(() => {
+        if (selectedDayIndex >= appState.routine.length) {
+          setSelectedDayIndex(Math.max(0, appState.routine.length - 1));
+        }
+      }, [appState.routine.length, selectedDayIndex]);
+
       const toastTimerRef = useRef(null);
       const showToast = useCallback((message, type = 'success') => {
         if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
         setToast({ message, type });
         toastTimerRef.current = setTimeout(() => setToast(null), 3200);
       }, []);
-
-      // Rest Timer Interval
-      useEffect(() => {
-        if (!timer || timer.paused || timer.finished) return;
-        const interval = setInterval(() => {
-          const left = Math.max(0, (timer.endTime - Date.now()) / 1000);
-          if (left <= 0) {
-            setTimer((prev) => (prev ? { ...prev, remaining: 0, finished: true } : null));
-            if (appState.settings.soundEnabled) playRestChime();
-            if (appState.settings.vibrateEnabled && navigator.vibrate) {
-              navigator.vibrate([180, 90, 180]);
-            }
-          } else {
-            setTimer((prev) => (prev ? { ...prev, remaining: left } : null));
-          }
-        }, 250);
-        return () => clearInterval(interval);
-      }, [timer?.paused, timer?.finished, timer?.endTime, appState.settings.soundEnabled, appState.settings.vibrateEnabled]);
 
       const startRestTimer = useCallback((seconds, exerciseName) => {
         unlockAudio();
@@ -1108,18 +1261,18 @@
         });
       }, []);
 
-      const currentDay = appState.routine[selectedDayIndex] || appState.routine[0];
+      const safeDayIdx = Math.min(selectedDayIndex, Math.max(0, appState.routine.length - 1));
+      const safeNextIdx = Math.min(appState.nextDayIndex || 0, Math.max(0, appState.routine.length - 1));
+      const currentDay = appState.routine[safeDayIdx] || appState.routine[0];
 
-      // Pre-compute rolling progression recommendations for every exercise on current day
       const progressionMap = useMemo(() => {
         const map = {};
-        currentDay.exercises.forEach((ex) => {
+        (currentDay?.exercises || []).forEach((ex) => {
           map[ex.id] = evaluateProgression(ex, appState.sessions);
         });
         return map;
       }, [currentDay, appState.sessions]);
 
-      // Helper to read current set values (draft overrides smart recommendation)
       const getSetsForExercise = useCallback(
         (ex) => {
           const dayDraft = appState.activeDrafts[currentDay.id] || {};
@@ -1131,10 +1284,9 @@
             { weight: prog.recommendedWeight, reps: prog.suggestedReps[1], completed: false }
           ];
         },
-        [appState.activeDrafts, currentDay.id, progressionMap, appState.sessions]
+        [appState.activeDrafts, currentDay?.id, progressionMap, appState.sessions]
       );
 
-      // Update a specific set in activeDrafts
       const updateSet = useCallback(
         (exercise, setIdx, patch) => {
           setAppState((prev) => {
@@ -1150,12 +1302,10 @@
             const wasCompleted = currentSets[setIdx].completed;
             currentSets[setIdx] = { ...currentSets[setIdx], ...patch };
 
-            // If user edits weight on Set 1 and Set 2 isn't completed yet, sync Set 2 weight smoothly
             if (setIdx === 0 && patch.weight !== undefined && !currentSets[1].completed) {
               currentSets[1].weight = patch.weight;
             }
 
-            // Trigger automatic rest timer when checking off Set 1!
             if (setIdx === 0 && patch.completed === true && !wasCompleted) {
               startRestTimer(exercise.restSeconds || 120, exercise.name);
             }
@@ -1170,10 +1320,9 @@
             };
           });
         },
-        [currentDay.id, startRestTimer]
+        [currentDay?.id, startRestTimer]
       );
 
-      // Quick-Parse Submit
       const handleQuickParse = (e) => {
         if (e) e.preventDefault();
         const result = parseQuickInput(quickInput, currentDay.exercises);
@@ -1200,7 +1349,6 @@
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
-      // Voice Dictation (Web Speech API)
       const handleVoiceDictate = () => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
@@ -1233,7 +1381,7 @@
               setQuickInput('');
               showToast(`Voice logged ${parsed.exercise.name}: ${formatKg(parsed.weight)} kg × ${parsed.rep1}, ${parsed.rep2}`, 'success');
             } else {
-              showToast(`Heard: "${transcript}" — tap Apply to edit`, 'info');
+              showToast(`Heard: "${transcript}" — tap Log to edit`, 'info');
             }
           };
           rec.onerror = () => {
@@ -1247,11 +1395,10 @@
         }
       };
 
-      // Count completed sets on current day
       const workoutStats = useMemo(() => {
         let total = 0;
         let completed = 0;
-        currentDay.exercises.forEach((ex) => {
+        (currentDay?.exercises || []).forEach((ex) => {
           const sets = getSetsForExercise(ex);
           total += sets.length;
           completed += sets.filter((s) => s.completed).length;
@@ -1259,17 +1406,61 @@
         return { total, completed };
       }, [currentDay, getSetsForExercise]);
 
-      // Latest bodyweight in kg
+      const sortedBodyweights = useMemo(
+        () => [...(appState.bodyweights || [])].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO)),
+        [appState.bodyweights]
+      );
+
+      const startBwEntry = useMemo(() => {
+        if (sortedBodyweights.length === 0) {
+          return { id: 'bw-initial', weight: 220, unit: 'lbs', dateISO: new Date().toISOString() };
+        }
+        return sortedBodyweights.find((b) => b.id === 'bw-initial') || sortedBodyweights[0];
+      }, [sortedBodyweights]);
+
       const latestBw = useMemo(() => {
-        if (!appState.bodyweights || appState.bodyweights.length === 0) {
+        if (sortedBodyweights.length === 0) {
           return { weight: 220, unit: 'lbs', kg: bwToKg(220, 'lbs'), dateISO: new Date().toISOString() };
         }
-        const sorted = [...appState.bodyweights].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
-        const top = sorted[0];
+        const top = sortedBodyweights[sortedBodyweights.length - 1];
         return { ...top, kg: bwToKg(top.weight, top.unit) };
-      }, [appState.bodyweights]);
+      }, [sortedBodyweights]);
 
-      // Finish & Save Workout
+      const handleUpdateStartingBw = (weightVal, unit) => {
+        const num = parseFloat(weightVal);
+        if (Number.isNaN(num) || num <= 20 || num > 700) {
+          showToast('Enter a valid starting bodyweight.', 'warn');
+          return;
+        }
+        const rounded = Number(num.toFixed(1));
+        setAppState((prev) => {
+          const existing = [...(prev.bodyweights || [])];
+          const initIdx = existing.findIndex((b) => b.id === 'bw-initial');
+          if (initIdx >= 0) {
+            existing[initIdx] = { ...existing[initIdx], weight: rounded, unit };
+          } else if (existing.length > 0) {
+            const sorted = [...existing].sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+            const targetId = sorted[0].id;
+            const idx = existing.findIndex((b) => b.id === targetId);
+            existing[idx] = { ...existing[idx], weight: rounded, unit };
+          } else {
+            existing.push({
+              id: 'bw-initial',
+              dateISO: new Date().toISOString(),
+              weight: rounded,
+              unit
+            });
+          }
+          return {
+            ...prev,
+            startingBwConfigured: true,
+            bodyweights: existing,
+            settings: { ...prev.settings, bwUnit: unit }
+          };
+        });
+        showToast(`Starting bodyweight set to ${rounded} ${unit}`, 'success');
+      };
+
       const handleFinishWorkout = () => {
         const loggedExercises = [];
         currentDay.exercises.forEach((ex) => {
@@ -1298,14 +1489,15 @@
         const newSession = {
           id: `sess-${Date.now()}`,
           dateISO: new Date().toISOString(),
-          dayIndex: currentDay.dayIndex,
+          dayIndex: safeDayIdx,
           dayId: currentDay.id,
           dayName: currentDay.name,
           bodyweightKg: Number(latestBw.kg.toFixed(2)),
           exercises: loggedExercises
         };
 
-        const nextIdx = (currentDay.dayIndex + 1) % 4;
+        const totalDays = Math.max(1, appState.routine.length);
+        const nextIdx = (safeDayIdx + 1) % totalDays;
 
         setAppState((prev) => {
           const updatedDrafts = { ...prev.activeDrafts };
@@ -1321,24 +1513,23 @@
         setTimer(null);
         setSelectedDayIndex(nextIdx);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`Saved ${currentDay.name}! Up next: ${appState.routine[nextIdx].name}`, 'success');
+        showToast(`Saved ${currentDay.name}! Up next: ${appState.routine[nextIdx]?.name}`, 'success');
       };
 
-      // No-Guilt Skip / Reset to Day 1
       const handleSkipOrReset = (mode) => {
+        const totalDays = Math.max(1, appState.routine.length);
         if (mode === 'reset-day1') {
           setAppState((prev) => ({ ...prev, nextDayIndex: 0 }));
           setSelectedDayIndex(0);
-          showToast('Fresh start! Rotation cleanly reset to Day 1: Upper Power.', 'info');
+          showToast(`Fresh start! Rotation reset to ${appState.routine[0]?.name || 'Day 1'}.`, 'info');
         } else {
-          const nextIdx = (appState.nextDayIndex + 1) % 4;
+          const nextIdx = (safeNextIdx + 1) % totalDays;
           setAppState((prev) => ({ ...prev, nextDayIndex: nextIdx }));
           setSelectedDayIndex(nextIdx);
-          showToast(`No guilt — moved rotation to ${appState.routine[nextIdx].name}.`, 'info');
+          showToast(`No guilt — moved rotation to ${appState.routine[nextIdx]?.name}.`, 'info');
         }
       };
 
-      // Save customized exercise
       const handleSaveExerciseEdit = (dayIndex, updatedEx) => {
         setAppState((prev) => {
           const newRoutine = prev.routine.map((d, idx) => {
@@ -1354,7 +1545,6 @@
         showToast(`Updated ${updatedEx.name}`, 'success');
       };
 
-      // Delete exercise
       const handleDeleteExercise = (dayIndex, exId) => {
         setAppState((prev) => {
           const newRoutine = prev.routine.map((d, idx) => {
@@ -1370,7 +1560,6 @@
         showToast('Exercise removed from day.', 'info');
       };
 
-      // Add new exercise
       const handleAddExercise = (dayIndex, newEx) => {
         setAppState((prev) => {
           const newRoutine = prev.routine.map((d, idx) => {
@@ -1383,7 +1572,20 @@
         showToast(`Added ${newEx.name} (2 sets)`, 'success');
       };
 
-      // Export Backup (.json)
+      const handleSaveSplitConfig = ({ programTitle, splitType, routine }) => {
+        const normalized = routine.map((d, idx) => ({ ...d, dayIndex: idx }));
+        setAppState((prev) => ({
+          ...prev,
+          programTitle: programTitle.trim() || DEFAULT_PROGRAM_TITLE,
+          splitType,
+          routine: normalized,
+          nextDayIndex: Math.min(prev.nextDayIndex || 0, normalized.length - 1)
+        }));
+        setSelectedDayIndex((prevIdx) => Math.min(prevIdx, normalized.length - 1));
+        setShowSplitBuilder(false);
+        showToast(`Saved "${programTitle.trim() || DEFAULT_PROGRAM_TITLE}" (${normalized.length}-day split)`, 'success');
+      };
+
       const handleExportBackup = () => {
         try {
           const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
@@ -1391,7 +1593,7 @@
           const a = document.createElement('a');
           const dateStr = new Date().toISOString().slice(0, 10);
           a.href = url;
-          a.download = `phul-plus-2set-backup-${dateStr}.json`;
+          a.download = `2set-tracker-backup-${dateStr}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -1402,7 +1604,6 @@
         }
       };
 
-      // Import Backup (.json)
       const handleImportBackup = (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -1410,15 +1611,18 @@
         reader.onload = (evt) => {
           try {
             const parsed = JSON.parse(evt.target.result);
-            if (!parsed || !Array.isArray(parsed.routine) || parsed.routine.length !== 4) {
+            if (!parsed || !Array.isArray(parsed.routine) || parsed.routine.length < 1) {
               throw new Error('Invalid format');
             }
+            const base = getInitialState();
+            const safeIdx = Math.min(parsed.nextDayIndex || 0, parsed.routine.length - 1);
             setAppState({
-              ...getInitialState(),
+              ...base,
               ...parsed,
-              settings: { ...getInitialState().settings, ...(parsed.settings || {}) }
+              nextDayIndex: safeIdx,
+              settings: { ...base.settings, ...(parsed.settings || {}) }
             });
-            setSelectedDayIndex(parsed.nextDayIndex || 0);
+            setSelectedDayIndex(safeIdx);
             setShowSettings(false);
             showToast('Backup restored successfully!', 'success');
           } catch {
@@ -1429,7 +1633,6 @@
         e.target.value = '';
       };
 
-      // Bodyweight Log
       const handleLogBodyweight = (weightVal, unit) => {
         const num = parseFloat(weightVal);
         if (Number.isNaN(num) || num <= 20 || num > 700) {
@@ -1444,6 +1647,7 @@
         };
         setAppState((prev) => ({
           ...prev,
+          startingBwConfigured: true,
           bodyweights: [...prev.bodyweights, entry],
           settings: { ...prev.settings, bwUnit: unit }
         }));
@@ -1458,45 +1662,82 @@
         showToast('Session deleted.', 'info');
       };
 
+      const isDark = appState.settings.theme !== 'light';
+      const toggleTheme = () => {
+        setAppState((prev) => ({
+          ...prev,
+          settings: {
+            ...prev.settings,
+            theme: prev.settings.theme === 'light' ? 'dark' : 'light'
+          }
+        }));
+      };
+
       return (
-        <div className="min-h-screen bg-[#09090b] text-zinc-50 flex flex-col">
+        <div className="min-h-screen bg-zinc-100 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-50 flex flex-col transition-colors duration-150">
           {/* STICKY TOP HEADER WITH SAFE-AREA CLEARANCE */}
-          <header className="sticky top-0 z-30 bg-[#09090b]/90 backdrop-blur-xl border-b border-zinc-800/80 safe-top">
+          <header className="sticky top-0 z-30 bg-zinc-100/90 dark:bg-[#09090b]/90 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800/80 safe-top">
             <div className="max-w-xl mx-auto px-4 pb-3 flex items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 shrink-0">
                     <Icon name="Dumbbell" size={16} />
                   </span>
-                  <h1 className="text-base font-extrabold tracking-tight text-white">
-                    2-Set PHUL+
+                  <h1 className="text-base font-extrabold tracking-tight text-zinc-950 dark:text-white truncate">
+                    {appState.programTitle || DEFAULT_PROGRAM_TITLE}
                   </h1>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700/70">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/70 shrink-0">
                     {formatTodayHeader()}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-                  Up Next: <span className="text-zinc-200 font-medium">{appState.routine[appState.nextDayIndex]?.name}</span>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 flex items-center gap-1.5 truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 inline-block shrink-0" />
+                  <span className="truncate">
+                    Up Next: <span className="text-zinc-800 dark:text-zinc-200 font-medium">{appState.routine[safeNextIdx]?.name}</span>
+                  </span>
                 </p>
               </div>
 
-              <button
-                onClick={() => setShowSettings(true)}
-                aria-label="Settings & Backup"
-                className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300 active:scale-95 transition"
-              >
-                <Icon name="Settings" size={19} />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  onClick={toggleTheme}
+                  aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 active:scale-95 transition shadow-sm dark:shadow-none"
+                >
+                  <Icon name={isDark ? 'Sun' : 'Moon'} size={18} />
+                </button>
+                <button
+                  onClick={() => setShowSettings(true)}
+                  aria-label="Settings, Split & Backup"
+                  className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 active:scale-95 transition shadow-sm dark:shadow-none"
+                >
+                  <Icon name="Settings" size={18} />
+                </button>
+              </div>
             </div>
 
-            {/* 4-DAY FLEXIBLE ROTATION TABS (Only visible on Workout Tab) */}
+            {/* FLEXIBLE ROTATION DAY TABS (Supports 1 to 7 custom days) */}
             {activeTab === 'workout' && (
               <div className="max-w-xl mx-auto px-3 pb-2.5">
-                <div className="grid grid-cols-4 gap-1.5">
+                <div
+                  className={
+                    appState.routine.length <= 4
+                      ? `grid gap-1.5 ${
+                          appState.routine.length === 1
+                            ? 'grid-cols-1'
+                            : appState.routine.length === 2
+                            ? 'grid-cols-2'
+                            : appState.routine.length === 3
+                            ? 'grid-cols-3'
+                            : 'grid-cols-4'
+                        }`
+                      : 'flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5'
+                  }
+                >
                   {appState.routine.map((day, idx) => {
-                    const isSelected = idx === selectedDayIndex;
-                    const isUpNext = idx === appState.nextDayIndex;
+                    const isSelected = idx === safeDayIdx;
+                    const isUpNext = idx === safeNextIdx;
                     const hasDraft =
                       appState.activeDrafts[day.id] &&
                       Object.values(appState.activeDrafts[day.id]).some((sets) => sets.some((s) => s.completed));
@@ -1505,26 +1746,28 @@
                       <button
                         key={day.id}
                         onClick={() => setSelectedDayIndex(idx)}
-                        className={`relative py-2 px-1.5 rounded-xl text-center transition border ${
+                        className={`relative py-2 px-2 rounded-xl text-center transition border ${
+                          appState.routine.length > 4 ? 'min-w-[86px] shrink-0' : ''
+                        } ${
                           isSelected
-                            ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300'
-                            : 'bg-zinc-900/90 border-zinc-800/80 text-zinc-400 active:bg-zinc-800'
+                            ? 'bg-emerald-500/15 border-emerald-500/70 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-white dark:bg-zinc-900/90 border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 active:bg-zinc-200/70 dark:active:bg-zinc-800'
                         }`}
                       >
                         {isUpNext && (
                           <span
                             title="Logical Next Session"
-                            className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#09090b]"
+                            className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 ring-2 ring-zinc-100 dark:ring-[#09090b]"
                           />
                         )}
-                        <div className="text-[10px] font-bold uppercase tracking-wider opacity-75">
-                          Day {idx + 1} • {day.scheduleHint}
+                        <div className="text-[10px] font-bold uppercase tracking-wider opacity-75 truncate">
+                          Day {idx + 1}{day.scheduleHint ? ` • ${day.scheduleHint}` : ''}
                         </div>
                         <div className="text-xs font-bold truncate mt-0.5">
-                          {idx === 0 ? 'Upper Pwr' : idx === 1 ? 'Lower Pwr' : idx === 2 ? 'Upper Hyp' : 'Lower Hyp'}
+                          {day.shortName || day.name}
                         </div>
                         {hasDraft && (
-                          <div className="mt-1 h-0.5 w-6 mx-auto rounded-full bg-emerald-400/80" />
+                          <div className="mt-1 h-0.5 w-6 mx-auto rounded-full bg-emerald-500 dark:bg-emerald-400/80" />
                         )}
                       </button>
                     );
@@ -1540,10 +1783,10 @@
               <div
                 className={`px-4 py-3 rounded-2xl border shadow-2xl text-sm font-semibold flex items-center gap-2.5 backdrop-blur-xl ${
                   toast.type === 'success'
-                    ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+                    ? 'bg-emerald-50/95 dark:bg-emerald-950/95 border-emerald-500/50 text-emerald-900 dark:text-emerald-100'
                     : toast.type === 'warn'
-                    ? 'bg-amber-950/95 border-amber-500/50 text-amber-100'
-                    : 'bg-zinc-900/95 border-sky-500/50 text-sky-100'
+                    ? 'bg-amber-50/95 dark:bg-amber-950/95 border-amber-500/50 text-amber-900 dark:text-amber-100'
+                    : 'bg-white/95 dark:bg-zinc-900/95 border-sky-500/50 text-sky-900 dark:text-sky-100'
                 }`}
               >
                 <Icon
@@ -1551,10 +1794,10 @@
                   size={18}
                   className={
                     toast.type === 'success'
-                      ? 'text-emerald-400'
+                      ? 'text-emerald-600 dark:text-emerald-400'
                       : toast.type === 'warn'
-                      ? 'text-amber-400'
-                      : 'text-sky-400'
+                      ? 'text-amber-600 dark:text-amber-400'
+                      : 'text-sky-600 dark:text-sky-400'
                   }
                 />
                 <span>{toast.message}</span>
@@ -1570,45 +1813,64 @@
           >
             {activeTab === 'workout' && (
               <div className="space-y-3.5">
-                {/* ACTIVE DAY BANNER + NO-GUILT SKIP / RESET TO DAY 1 */}
-                <div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5">
+                {/* FIRST-RUN STARTING BODYWEIGHT QUICK SETUP CARD */}
+                {!appState.startingBwConfigured && (
+                  <StartingBwSetupCard
+                    initialWeight={startBwEntry.weight}
+                    initialUnit={startBwEntry.unit}
+                    onSave={handleUpdateStartingBw}
+                    onDismiss={() =>
+                      setAppState((prev) => ({ ...prev, startingBwConfigured: true }))
+                    }
+                  />
+                )}
+
+                {/* ACTIVE DAY BANNER + NO-GUILT SKIP / RESET / EDIT SPLIT */}
+                <div className="bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 shadow-sm dark:shadow-none">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-lg font-extrabold text-white tracking-tight">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="text-lg font-extrabold text-zinc-950 dark:text-white tracking-tight">
                           {currentDay.name}
                         </h2>
-                        {selectedDayIndex === appState.nextDayIndex && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        {safeDayIdx === safeNextIdx && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                             Next Up
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-zinc-400 mt-0.5">{currentDay.focus}</p>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">{currentDay.focus}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-xs font-bold text-emerald-400 tabular-nums">
+                      <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                         {workoutStats.completed}/{workoutStats.total} sets
                       </div>
-                      <div className="text-[10px] text-zinc-500">2 sets / lift</div>
+                      <div className="text-[10px] text-zinc-400 dark:text-zinc-500">2 sets / lift</div>
                     </div>
                   </div>
 
-                  {/* No-Guilt Schedule Controls */}
-                  <div className="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center gap-2">
+                  {/* No-Guilt Schedule + Split Customization Controls */}
+                  <div className="mt-3 pt-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center gap-1.5">
                     <button
                       onClick={() => handleSkipOrReset('skip')}
-                      className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/70 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/70 text-xs font-semibold text-zinc-700 dark:text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
                     >
-                      <Icon name="SkipForward" size={14} className="text-sky-400" />
+                      <Icon name="SkipForward" size={14} className="text-sky-600 dark:text-sky-400" />
                       Skip Day
                     </button>
                     <button
                       onClick={() => handleSkipOrReset('reset-day1')}
-                      className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/70 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
+                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/70 text-xs font-semibold text-zinc-700 dark:text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
                     >
-                      <Icon name="RotateCcw" size={14} className="text-emerald-400" />
-                      Reset to Day 1
+                      <Icon name="RotateCcw" size={14} className="text-emerald-600 dark:text-emerald-400" />
+                      Day 1
+                    </button>
+                    <button
+                      onClick={() => setShowSplitBuilder(true)}
+                      className="min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700/70 text-xs font-semibold text-zinc-700 dark:text-zinc-200 flex items-center justify-center gap-1.5 active:scale-[0.98] transition shrink-0"
+                    >
+                      <Icon name="Layers" size={14} className="text-amber-600 dark:text-amber-400" />
+                      Edit Split
                     </button>
                   </div>
                 </div>
@@ -1616,7 +1878,7 @@
                 {/* QUICK-PARSE TEXT / DICTATION BAR */}
                 <form
                   onSubmit={handleQuickParse}
-                  className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2 flex items-center gap-1.5 focus-within:border-emerald-500/60 transition"
+                  className="bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-2 flex items-center gap-1.5 focus-within:border-emerald-500/60 transition shadow-sm dark:shadow-none"
                 >
                   <button
                     type="button"
@@ -1624,8 +1886,8 @@
                     aria-label="Dictate exercise log"
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition ${
                       isListening
-                        ? 'bg-red-500/20 text-red-400 border border-red-500/50 animate-pulse'
-                        : 'bg-zinc-800 text-zinc-300 active:bg-zinc-700'
+                        ? 'bg-red-500/20 text-red-500 dark:text-red-400 border border-red-500/50 animate-pulse'
+                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:bg-zinc-200 dark:active:bg-zinc-700'
                     }`}
                   >
                     <Icon name="Mic" size={17} />
@@ -1635,7 +1897,7 @@
                     value={quickInput}
                     onChange={(e) => setQuickInput(e.target.value)}
                     placeholder='Quick log: "bench 80 5, 4" or "squat 110 6 5"'
-                    className="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 outline-none px-1.5 min-w-0"
+                    className="flex-1 bg-transparent text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 outline-none px-1.5 min-w-0"
                   />
                   <button
                     type="submit"
@@ -1647,313 +1909,324 @@
 
                 {/* EXERCISE CARDS */}
                 <div className="space-y-3">
-                  {currentDay.exercises.map((ex, idx) => {
-                    const sets = getSetsForExercise(ex);
-                    const prog = progressionMap[ex.id];
-                    const bothDone = sets.every((s) => s.completed);
-                    const warmupOpen = !!expandedWarmups[ex.id];
-                    const warmupRamp = ex.hasWarmup ? computeWarmupRamp(sets[0].weight) : null;
+                  {currentDay.exercises.length === 0 ? (
+                    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 text-center">
+                      <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                        No exercises on {currentDay.name} yet
+                      </p>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                        Tap below to add your first 2-working-set lift to this day.
+                      </p>
+                    </div>
+                  ) : (
+                    currentDay.exercises.map((ex, idx) => {
+                      const sets = getSetsForExercise(ex);
+                      const prog = progressionMap[ex.id];
+                      const bothDone = sets.every((s) => s.completed);
+                      const warmupOpen = !!expandedWarmups[ex.id];
+                      const warmupRamp = ex.hasWarmup ? computeWarmupRamp(sets[0].weight) : null;
 
-                    return (
-                      <div
-                        key={ex.id}
-                        id={`ex-card-${ex.id}`}
-                        className={`rounded-2xl border transition overflow-hidden ${
-                          bothDone
-                            ? 'bg-zinc-900/60 border-emerald-500/40'
-                            : 'bg-zinc-900 border-zinc-800'
-                        }`}
-                      >
-                        {/* Card Top Header */}
-                        <div className="p-3.5 pb-2.5">
-                          <div className="flex items-start justify-between gap-2">
-                            <button
-                              onClick={() =>
-                                setExerciseModal({
-                                  dayIndex: selectedDayIndex,
-                                  exercise: ex,
-                                  tab: 'history'
-                                })
-                              }
-                              className="text-left group flex-1 min-w-0"
-                            >
-                              <div className="flex items-center gap-2">
-                                <span className="text-[11px] font-bold text-zinc-500 tabular-nums">
-                                  #{idx + 1}
-                                </span>
-                                <h3 className="text-[15px] font-bold text-white group-active:text-emerald-400 truncate">
-                                  {ex.name}
-                                </h3>
-                                {bothDone && (
-                                  <Icon name="CheckCircle2" size={16} className="text-emerald-400 shrink-0" />
-                                )}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-200 tabular-nums">
-                                  2 × {ex.minReps}–{ex.maxReps}{ex.repSuffix || ''} reps
-                                </span>
-                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">
-                                  RIR {ex.rir}
-                                </span>
-                                <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-800/70 text-zinc-400 flex items-center gap-1 tabular-nums">
-                                  <Icon name="Timer" size={11} />
-                                  {formatTime(ex.restSeconds)}
-                                </span>
-                                <span className="text-[11px] text-zinc-500 tabular-nums">
-                                  ±{formatKg(ex.step)} kg
-                                </span>
-                              </div>
-                            </button>
-
-                            <button
-                              onClick={() =>
-                                setExerciseModal({
-                                  dayIndex: selectedDayIndex,
-                                  exercise: ex,
-                                  tab: 'edit'
-                                })
-                              }
-                              aria-label={`Edit ${ex.name}`}
-                              className="w-9 h-9 rounded-xl bg-zinc-800/70 text-zinc-400 flex items-center justify-center active:bg-zinc-700 shrink-0"
-                            >
-                              <Icon name="SlidersHorizontal" size={15} />
-                            </button>
-                          </div>
-
-                          {/* Coaching Cue */}
-                          {ex.cue && (
-                            <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                              <span className="text-zinc-500 font-semibold">Cue:</span> {ex.cue}
-                            </p>
-                          )}
-
-                          {/* Rolling 2-Session Progression Badge */}
-                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
-                            <div
-                              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${
-                                prog.badgeColor === 'emerald'
-                                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                                  : prog.badgeColor === 'amber'
-                                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                                  : prog.badgeColor === 'sky'
-                                  ? 'bg-sky-500/15 border-sky-500/40 text-sky-300'
-                                  : 'bg-zinc-800/90 border-zinc-700 text-zinc-300'
-                              }`}
-                            >
-                              <Icon
-                                name={
-                                  prog.badgeColor === 'emerald'
-                                    ? 'TrendingUp'
-                                    : prog.badgeColor === 'amber'
-                                    ? 'ShieldAlert'
-                                    : prog.badgeColor === 'sky'
-                                    ? 'Target'
-                                    : 'Compass'
+                      return (
+                        <div
+                          key={ex.id}
+                          id={`ex-card-${ex.id}`}
+                          className={`rounded-2xl border transition overflow-hidden shadow-sm dark:shadow-none ${
+                            bothDone
+                              ? 'bg-white/80 dark:bg-zinc-900/60 border-emerald-500/50 dark:border-emerald-500/40'
+                              : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'
+                          }`}
+                        >
+                          {/* Card Top Header */}
+                          <div className="p-3.5 pb-2.5">
+                            <div className="flex items-start justify-between gap-2">
+                              <button
+                                onClick={() =>
+                                  setExerciseModal({
+                                    dayIndex: safeDayIdx,
+                                    exercise: ex,
+                                    tab: 'history'
+                                  })
                                 }
-                                size={13}
-                              />
-                              <span>{prog.badgeText}</span>
+                                className="text-left group flex-1 min-w-0"
+                              >
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 tabular-nums">
+                                    #{idx + 1}
+                                  </span>
+                                  <h3 className="text-[15px] font-bold text-zinc-950 dark:text-white group-active:text-emerald-600 dark:group-active:text-emerald-400 truncate">
+                                    {ex.name}
+                                  </h3>
+                                  {bothDone && (
+                                    <Icon name="CheckCircle2" size={16} className="text-emerald-500 dark:text-emerald-400 shrink-0" />
+                                  )}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 tabular-nums">
+                                    2 × {ex.minReps}–{ex.maxReps}{ex.repSuffix || ''} reps
+                                  </span>
+                                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                                    RIR {ex.rir}
+                                  </span>
+                                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-500 dark:text-zinc-400 flex items-center gap-1 tabular-nums">
+                                    <Icon name="Timer" size={11} />
+                                    {formatTime(ex.restSeconds)}
+                                  </span>
+                                  <span className="text-[11px] text-zinc-400 dark:text-zinc-500 tabular-nums">
+                                    ±{formatKg(ex.step)} kg
+                                  </span>
+                                </div>
+                              </button>
+
+                              <button
+                                onClick={() =>
+                                  setExerciseModal({
+                                    dayIndex: safeDayIdx,
+                                    exercise: ex,
+                                    tab: 'edit'
+                                  })
+                                }
+                                aria-label={`Edit ${ex.name}`}
+                                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800/70 text-zinc-500 dark:text-zinc-400 flex items-center justify-center active:bg-zinc-200 dark:active:bg-zinc-700 shrink-0"
+                              >
+                                <Icon name="SlidersHorizontal" size={15} />
+                              </button>
                             </div>
 
-                            {prog.lastSummary && (
-                              <span className="text-[11px] font-medium text-zinc-400 tabular-nums">
-                                {prog.lastSummary}
-                              </span>
+                            {ex.cue && (
+                              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                                <span className="text-zinc-400 dark:text-zinc-500 font-semibold">Cue:</span> {ex.cue}
+                              </p>
+                            )}
+
+                            {/* Rolling 2-Session Progression Badge */}
+                            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
+                              <div
+                                className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${
+                                  prog.badgeColor === 'emerald'
+                                    ? 'bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+                                    : prog.badgeColor === 'amber'
+                                    ? 'bg-amber-500/10 dark:bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300'
+                                    : prog.badgeColor === 'sky'
+                                    ? 'bg-sky-500/10 dark:bg-sky-500/15 border-sky-500/40 text-sky-700 dark:text-sky-300'
+                                    : 'bg-zinc-100 dark:bg-zinc-800/90 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300'
+                                }`}
+                              >
+                                <Icon
+                                  name={
+                                    prog.badgeColor === 'emerald'
+                                      ? 'TrendingUp'
+                                      : prog.badgeColor === 'amber'
+                                      ? 'ShieldAlert'
+                                      : prog.badgeColor === 'sky'
+                                      ? 'Target'
+                                      : 'Compass'
+                                  }
+                                  size={13}
+                                />
+                                <span>{prog.badgeText}</span>
+                              </div>
+
+                              {prog.lastSummary && (
+                                <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+                                  {prog.lastSummary}
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Dynamic Warm-Up Ramp Pill */}
+                            {ex.hasWarmup && warmupRamp && (
+                              <div className="mt-2.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedWarmups((prev) => ({
+                                      ...prev,
+                                      [ex.id]: !prev[ex.id]
+                                    }))
+                                  }
+                                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-amber-700 dark:text-amber-300 active:scale-[0.98] transition"
+                                >
+                                  <Icon name="Flame" size={13} />
+                                  <span>Warm-Up Ramp ({formatKg(sets[0].weight)} kg)</span>
+                                  <Icon name={warmupOpen ? 'ChevronUp' : 'ChevronDown'} size={14} />
+                                </button>
+
+                                {warmupOpen && (
+                                  <div className="mt-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/90 border border-amber-500/30 space-y-2">
+                                    <div className="text-[11px] text-amber-800 dark:text-amber-200/80 font-medium tabular-nums flex items-center flex-wrap gap-1.5">
+                                      <span>{formatKg(warmupRamp[0].weight)} kg × {warmupRamp[0].reps}</span>
+                                      <span className="text-zinc-400 dark:text-zinc-600">→</span>
+                                      <span>{formatKg(warmupRamp[1].weight)} kg × {warmupRamp[1].reps}</span>
+                                      <span className="text-zinc-400 dark:text-zinc-600">→</span>
+                                      <span>{formatKg(warmupRamp[2].weight)} kg × {warmupRamp[2].reps}</span>
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-1.5">
+                                      {warmupRamp.map((step, wIdx) => {
+                                        const wKey = `${ex.id}-${wIdx}`;
+                                        const checked = !!warmupChecks[wKey];
+                                        return (
+                                          <button
+                                            key={wKey}
+                                            type="button"
+                                            onClick={() =>
+                                              setWarmupChecks((prev) => ({ ...prev, [wKey]: !prev[wKey] }))
+                                            }
+                                            className={`py-2 px-2 rounded-lg border text-center transition ${
+                                              checked
+                                                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+                                                : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                                            }`}
+                                          >
+                                            <div className="text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                                              {step.label}
+                                            </div>
+                                            <div className="text-xs font-bold tabular-nums mt-0.5">
+                                              {formatKg(step.weight)} kg × {step.reps}
+                                            </div>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </div>
 
-                          {/* Dynamic Warm-Up Ramp Pill (First Compound on Power Days) */}
-                          {ex.hasWarmup && warmupRamp && (
-                            <div className="mt-2.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setExpandedWarmups((prev) => ({
-                                    ...prev,
-                                    [ex.id]: !prev[ex.id]
-                                  }))
-                                }
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-amber-300 active:scale-[0.98] transition"
-                              >
-                                <Icon name="Flame" size={13} />
-                                <span>Warm-Up Ramp ({formatKg(sets[0].weight)} kg)</span>
-                                <Icon name={warmupOpen ? 'ChevronUp' : 'ChevronDown'} size={14} />
-                              </button>
-
-                              {warmupOpen && (
-                                <div className="mt-2 p-2.5 rounded-xl bg-zinc-950/90 border border-amber-500/25 space-y-2">
-                                  <div className="text-[11px] text-amber-200/80 font-medium tabular-nums flex items-center flex-wrap gap-1.5">
-                                    <span>{formatKg(warmupRamp[0].weight)} kg × {warmupRamp[0].reps}</span>
-                                    <span className="text-zinc-600">→</span>
-                                    <span>{formatKg(warmupRamp[1].weight)} kg × {warmupRamp[1].reps}</span>
-                                    <span className="text-zinc-600">→</span>
-                                    <span>{formatKg(warmupRamp[2].weight)} kg × {warmupRamp[2].reps}</span>
-                                  </div>
-                                  <div className="grid grid-cols-3 gap-1.5">
-                                    {warmupRamp.map((step, wIdx) => {
-                                      const wKey = `${ex.id}-${wIdx}`;
-                                      const checked = !!warmupChecks[wKey];
-                                      return (
-                                        <button
-                                          key={wKey}
-                                          type="button"
-                                          onClick={() =>
-                                            setWarmupChecks((prev) => ({ ...prev, [wKey]: !prev[wKey] }))
-                                          }
-                                          className={`py-2 px-2 rounded-lg border text-center transition ${
-                                            checked
-                                              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                                              : 'bg-zinc-900 border-zinc-800 text-zinc-300'
-                                          }`}
-                                        >
-                                          <div className="text-[10px] uppercase tracking-wider text-zinc-500">
-                                            {step.label}
-                                          </div>
-                                          <div className="text-xs font-bold tabular-nums mt-0.5">
-                                            {formatKg(step.weight)} kg × {step.reps}
-                                          </div>
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* 2 WORKING SETS ROWS — CHUNKY ONE-HANDED THUMB CONTROLS */}
-                        <div className="border-t border-zinc-800/80 divide-y divide-zinc-800/60 bg-zinc-950/40">
-                          {sets.map((setObj, sIdx) => (
-                            <div
-                              key={sIdx}
-                              className={`px-3 py-2.5 flex items-center gap-2 transition ${
-                                setObj.completed ? 'bg-emerald-500/[0.06]' : ''
-                              }`}
-                            >
-                              {/* Set Label */}
-                              <div className="w-7 text-center shrink-0">
-                                <span
-                                  className={`text-[11px] font-extrabold uppercase ${
-                                    setObj.completed ? 'text-emerald-400' : 'text-zinc-500'
-                                  }`}
-                                >
-                                  S{sIdx + 1}
-                                </span>
-                              </div>
-
-                              {/* Weight Stepper */}
-                              <div className="flex-1 flex items-center bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden min-w-0">
-                                <button
-                                  type="button"
-                                  aria-label="Decrease weight"
-                                  onClick={() => {
-                                    const nextW = Math.max(
-                                      0,
-                                      Number((Number(setObj.weight || 0) - ex.step).toFixed(2))
-                                    );
-                                    updateSet(ex, sIdx, { weight: nextW });
-                                  }}
-                                  className="w-10 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
-                                >
-                                  <Icon name="Minus" size={16} />
-                                </button>
-                                <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
-                                  <input
-                                    type="number"
-                                    inputMode="decimal"
-                                    step="any"
-                                    value={setObj.weight}
-                                    onChange={(e) =>
-                                      updateSet(ex, sIdx, {
-                                        weight: e.target.value === '' ? '' : Number(e.target.value)
-                                      })
-                                    }
-                                    className="w-full bg-transparent text-center text-sm font-bold text-white outline-none tabular-nums"
-                                  />
-                                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-500 -mt-0.5">
-                                    kg
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  aria-label="Increase weight"
-                                  onClick={() => {
-                                    const nextW = Number(
-                                      (Number(setObj.weight || 0) + ex.step).toFixed(2)
-                                    );
-                                    updateSet(ex, sIdx, { weight: nextW });
-                                  }}
-                                  className="w-10 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
-                                >
-                                  <Icon name="Plus" size={16} />
-                                </button>
-                              </div>
-
-                              {/* Reps Stepper */}
-                              <div className="w-[116px] flex items-center bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shrink-0">
-                                <button
-                                  type="button"
-                                  aria-label="Decrease reps"
-                                  onClick={() => {
-                                    const nextR = Math.max(0, Number(setObj.reps || 0) - 1);
-                                    updateSet(ex, sIdx, { reps: nextR });
-                                  }}
-                                  className="w-9 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
-                                >
-                                  <Icon name="Minus" size={15} />
-                                </button>
-                                <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
-                                  <input
-                                    type="number"
-                                    inputMode="numeric"
-                                    value={setObj.reps}
-                                    onChange={(e) =>
-                                      updateSet(ex, sIdx, {
-                                        reps: e.target.value === '' ? '' : Number(e.target.value)
-                                      })
-                                    }
-                                    className="w-full bg-transparent text-center text-sm font-bold text-white outline-none tabular-nums"
-                                  />
-                                  <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-500 -mt-0.5">
-                                    reps
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  aria-label="Increase reps"
-                                  onClick={() => {
-                                    const nextR = Number(setObj.reps || 0) + 1;
-                                    updateSet(ex, sIdx, { reps: nextR });
-                                  }}
-                                  className="w-9 h-11 flex items-center justify-center text-zinc-300 active:bg-zinc-800 shrink-0"
-                                >
-                                  <Icon name="Plus" size={15} />
-                                </button>
-                              </div>
-
-                              {/* 1-Tap Log Set Check Button */}
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  unlockAudio();
-                                  updateSet(ex, sIdx, { completed: !setObj.completed });
-                                }}
-                                aria-label={`Log Set ${sIdx + 1}`}
-                                className={`h-11 w-12 rounded-xl flex items-center justify-center font-bold transition active:scale-95 shrink-0 border ${
-                                  setObj.completed
-                                    ? 'bg-emerald-500 border-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20'
-                                    : 'bg-zinc-800/90 border-zinc-700 text-zinc-400 active:bg-zinc-700'
+                          {/* 2 WORKING SETS ROWS */}
+                          <div className="border-t border-zinc-200/80 dark:border-zinc-800/80 divide-y divide-zinc-200/70 dark:divide-zinc-800/60 bg-zinc-50/70 dark:bg-zinc-950/40">
+                            {sets.map((setObj, sIdx) => (
+                              <div
+                                key={sIdx}
+                                className={`px-3 py-2.5 flex items-center gap-2 transition ${
+                                  setObj.completed ? 'bg-emerald-500/[0.08] dark:bg-emerald-500/[0.06]' : ''
                                 }`}
                               >
-                                <Icon name="Check" size={20} strokeWidth={2.75} />
-                              </button>
-                            </div>
-                          ))}
+                                <div className="w-7 text-center shrink-0">
+                                  <span
+                                    className={`text-[11px] font-extrabold uppercase ${
+                                      setObj.completed
+                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                        : 'text-zinc-400 dark:text-zinc-500'
+                                    }`}
+                                  >
+                                    S{sIdx + 1}
+                                  </span>
+                                </div>
+
+                                {/* Weight Stepper */}
+                                <div className="flex-1 flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden min-w-0">
+                                  <button
+                                    type="button"
+                                    aria-label="Decrease weight"
+                                    onClick={() => {
+                                      const nextW = Math.max(
+                                        0,
+                                        Number((Number(setObj.weight || 0) - ex.step).toFixed(2))
+                                      );
+                                      updateSet(ex, sIdx, { weight: nextW });
+                                    }}
+                                    className="w-10 h-11 flex items-center justify-center text-zinc-600 dark:text-zinc-300 active:bg-zinc-100 dark:active:bg-zinc-800 shrink-0"
+                                  >
+                                    <Icon name="Minus" size={16} />
+                                  </button>
+                                  <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
+                                    <input
+                                      type="number"
+                                      inputMode="decimal"
+                                      step="any"
+                                      value={setObj.weight}
+                                      onChange={(e) =>
+                                        updateSet(ex, sIdx, {
+                                          weight: e.target.value === '' ? '' : Number(e.target.value)
+                                        })
+                                      }
+                                      className="w-full bg-transparent text-center text-sm font-bold text-zinc-950 dark:text-white outline-none tabular-nums"
+                                    />
+                                    <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 -mt-0.5">
+                                      kg
+                                    </span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    aria-label="Increase weight"
+                                    onClick={() => {
+                                      const nextW = Number(
+                                        (Number(setObj.weight || 0) + ex.step).toFixed(2)
+                                      );
+                                      updateSet(ex, sIdx, { weight: nextW });
+                                    }}
+                                    className="w-10 h-11 flex items-center justify-center text-zinc-600 dark:text-zinc-300 active:bg-zinc-100 dark:active:bg-zinc-800 shrink-0"
+                                  >
+                                    <Icon name="Plus" size={16} />
+                                  </button>
+                                </div>
+
+                                {/* Reps Stepper */}
+                                <div className="w-[116px] flex items-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shrink-0">
+                                  <button
+                                    type="button"
+                                    aria-label="Decrease reps"
+                                    onClick={() => {
+                                      const nextR = Math.max(0, Number(setObj.reps || 0) - 1);
+                                      updateSet(ex, sIdx, { reps: nextR });
+                                    }}
+                                    className="w-9 h-11 flex items-center justify-center text-zinc-600 dark:text-zinc-300 active:bg-zinc-100 dark:active:bg-zinc-800 shrink-0"
+                                  >
+                                    <Icon name="Minus" size={15} />
+                                  </button>
+                                  <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
+                                    <input
+                                      type="number"
+                                      inputMode="numeric"
+                                      value={setObj.reps}
+                                      onChange={(e) =>
+                                        updateSet(ex, sIdx, {
+                                          reps: e.target.value === '' ? '' : Number(e.target.value)
+                                        })
+                                      }
+                                      className="w-full bg-transparent text-center text-sm font-bold text-zinc-950 dark:text-white outline-none tabular-nums"
+                                    />
+                                    <span className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 -mt-0.5">
+                                      reps
+                                    </span>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    aria-label="Increase reps"
+                                    onClick={() => {
+                                      const nextR = Number(setObj.reps || 0) + 1;
+                                      updateSet(ex, sIdx, { reps: nextR });
+                                    }}
+                                    className="w-9 h-11 flex items-center justify-center text-zinc-600 dark:text-zinc-300 active:bg-zinc-100 dark:active:bg-zinc-800 shrink-0"
+                                  >
+                                    <Icon name="Plus" size={15} />
+                                  </button>
+                                </div>
+
+                                {/* 1-Tap Log Set Check Button */}
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    unlockAudio();
+                                    updateSet(ex, sIdx, { completed: !setObj.completed });
+                                  }}
+                                  aria-label={`Log Set ${sIdx + 1}`}
+                                  className={`h-11 w-12 rounded-xl flex items-center justify-center font-bold transition active:scale-95 shrink-0 border ${
+                                    setObj.completed
+                                      ? 'bg-emerald-500 border-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/20'
+                                      : 'bg-white dark:bg-zinc-800/90 border-zinc-300 dark:border-zinc-700 text-zinc-400 active:bg-zinc-100 dark:active:bg-zinc-700'
+                                  }`}
+                                >
+                                  <Icon name="Check" size={20} strokeWidth={2.75} />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })
+                  )}
                 </div>
 
                 {/* ADD EXERCISE & FINISH WORKOUT BUTTONS */}
@@ -1961,10 +2234,10 @@
                   <button
                     type="button"
                     onClick={() => setAddExerciseModal(true)}
-                    className="w-full py-3 rounded-2xl bg-zinc-900 border border-dashed border-zinc-700 text-zinc-300 text-sm font-semibold flex items-center justify-center gap-2 active:bg-zinc-800 transition"
+                    className="w-full py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-semibold flex items-center justify-center gap-2 active:bg-zinc-100 dark:active:bg-zinc-800 transition"
                   >
-                    <Icon name="PlusCircle" size={17} className="text-zinc-400" />
-                    Add Exercise to {currentDay.shortName}
+                    <Icon name="PlusCircle" size={17} className="text-zinc-500 dark:text-zinc-400" />
+                    Add Exercise to {currentDay.shortName || currentDay.name}
                   </button>
 
                   <button
@@ -1973,7 +2246,7 @@
                     className={`w-full py-4 rounded-2xl font-extrabold text-base tracking-tight flex items-center justify-center gap-2 shadow-xl transition active:scale-[0.99] ${
                       workoutStats.completed > 0
                         ? 'bg-emerald-500 text-zinc-950 shadow-emerald-500/20'
-                        : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                        : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border border-zinc-300 dark:border-zinc-700'
                     }`}
                   >
                     <Icon name="CheckCheck" size={20} />
@@ -1987,7 +2260,9 @@
               <ProgressView
                 appState={appState}
                 latestBw={latestBw}
+                startBwEntry={startBwEntry}
                 onLogBodyweight={handleLogBodyweight}
+                onUpdateStartingBw={handleUpdateStartingBw}
                 onDeleteBw={(id) =>
                   setAppState((prev) => ({
                     ...prev,
@@ -2005,139 +2280,16 @@
             )}
           </main>
 
-          {/* STICKY AUTOMATIC REST TIMER BAR (Positioned above bottom nav with safe clearance) */}
-          {timer && (
-            <div
-              className="fixed left-0 right-0 z-40 px-3"
-              style={{ bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))' }}
-            >
-              <div
-                className={`max-w-xl mx-auto rounded-2xl border shadow-2xl backdrop-blur-xl overflow-hidden animate-slide-up ${
-                  timer.finished
-                    ? 'bg-emerald-950/95 border-emerald-500/60'
-                    : 'bg-zinc-900/95 border-sky-500/40'
-                }`}
-              >
-                {/* Thin progress bar */}
-                <div className="h-1 bg-zinc-800 w-full">
-                  <div
-                    className={`h-full transition-all duration-300 ${
-                      timer.finished ? 'bg-emerald-400' : 'bg-sky-400'
-                    }`}
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.max(0, (timer.remaining / Math.max(1, timer.duration)) * 100)
-                      )}%`
-                    }}
-                  />
-                </div>
-
-                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
-                  <div className="min-w-0 flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (timer.finished) return;
-                        setTimer((prev) => {
-                          if (!prev) return null;
-                          if (prev.paused) {
-                            return {
-                              ...prev,
-                              paused: false,
-                              endTime: Date.now() + prev.remaining * 1000
-                            };
-                          }
-                          return { ...prev, paused: true };
-                        });
-                      }}
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                        timer.finished
-                          ? 'bg-emerald-500/20 text-emerald-300'
-                          : 'bg-sky-500/15 text-sky-300'
-                      }`}
-                    >
-                      <Icon
-                        name={timer.finished ? 'BellRing' : timer.paused ? 'Play' : 'Timer'}
-                        size={19}
-                      />
-                    </button>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`text-xl font-black tabular-nums leading-none ${
-                            timer.finished ? 'text-emerald-300' : 'text-white'
-                          }`}
-                        >
-                          {timer.finished ? '0:00' : formatTime(timer.remaining)}
-                        </span>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                          {timer.finished ? 'Ready for Set 2!' : timer.paused ? 'Paused' : 'Resting'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-400 truncate mt-0.5">
-                        {timer.exerciseName}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setTimer((prev) => {
-                          if (!prev) return null;
-                          const nextRem = prev.remaining + 30;
-                          return {
-                            ...prev,
-                            duration: Math.max(prev.duration, nextRem),
-                            remaining: nextRem,
-                            endTime: Date.now() + nextRem * 1000,
-                            paused: false,
-                            finished: false
-                          };
-                        })
-                      }
-                      className="h-9 px-2.5 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 active:scale-95 transition"
-                    >
-                      +30s
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setTimer((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                remaining: prev.duration,
-                                endTime: Date.now() + prev.duration * 1000,
-                                paused: false,
-                                finished: false
-                              }
-                            : null
-                        )
-                      }
-                      aria-label="Reset timer"
-                      className="h-9 w-9 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-300 flex items-center justify-center active:scale-95 transition"
-                    >
-                      <Icon name="RotateCcw" size={15} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTimer(null)}
-                      aria-label="Dismiss timer"
-                      className="h-9 w-9 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-400 flex items-center justify-center active:scale-95 transition"
-                    >
-                      <Icon name="X" size={16} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* ISOLATED STICKY AUTOMATIC REST TIMER BAR */}
+          <RestTimerBar
+            timer={timer}
+            setTimer={setTimer}
+            soundEnabled={appState.settings.soundEnabled}
+            vibrateEnabled={appState.settings.vibrateEnabled}
+          />
 
           {/* STICKY BOTTOM NAVIGATION WITH SAFE-AREA GESTURE CLEARANCE */}
-          <nav className="fixed bottom-0 left-0 right-0 z-30 bg-[#09090b]/95 backdrop-blur-xl border-t border-zinc-800/80 safe-bottom">
+          <nav className="fixed bottom-0 left-0 right-0 z-30 bg-zinc-100/95 dark:bg-[#09090b]/95 backdrop-blur-xl border-t border-zinc-200 dark:border-zinc-800/80 safe-bottom">
             <div className="max-w-xl mx-auto px-4 pt-2 flex items-center justify-around">
               {[
                 { id: 'workout', label: 'Workout', icon: 'Dumbbell' },
@@ -2150,7 +2302,9 @@
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
                     className={`flex flex-col items-center justify-center py-1 px-5 rounded-xl transition ${
-                      active ? 'text-emerald-400' : 'text-zinc-500 active:text-zinc-300'
+                      active
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-zinc-500 active:text-zinc-800 dark:active:text-zinc-300'
                     }`}
                   >
                     <Icon name={item.icon} size={21} strokeWidth={active ? 2.4 : 1.9} />
@@ -2177,17 +2331,45 @@
           {/* ADD EXERCISE MODAL */}
           {addExerciseModal && (
             <AddExerciseModal
-              dayIndex={selectedDayIndex}
+              dayIndex={safeDayIdx}
               dayName={currentDay.name}
               onClose={() => setAddExerciseModal(false)}
               onAdd={handleAddExercise}
             />
           )}
 
-          {/* SETTINGS & PORTABLE BACKUP MODAL */}
+          {/* CUSTOM SPLIT & LABELS BUILDER MODAL */}
+          {showSplitBuilder && (
+            <SplitBuilderModal
+              programTitle={appState.programTitle || DEFAULT_PROGRAM_TITLE}
+              splitType={appState.splitType || 'phul'}
+              routine={appState.routine}
+              onSave={handleSaveSplitConfig}
+              onRestorePhul={() => {
+                setAppState((prev) => ({
+                  ...prev,
+                  programTitle: DEFAULT_PROGRAM_TITLE,
+                  splitType: 'phul',
+                  routine: DEFAULT_ROUTINE,
+                  activeDrafts: {},
+                  nextDayIndex: 0
+                }));
+                setSelectedDayIndex(0);
+                setShowSplitBuilder(false);
+                showToast('Restored default 4-Day 2-Set PHUL+ split.', 'info');
+              }}
+              onClose={() => setShowSplitBuilder(false)}
+            />
+          )}
+
+          {/* SETTINGS, STARTING WEIGHT & PORTABLE BACKUP MODAL */}
           {showSettings && (
             <SettingsModal
               settings={appState.settings}
+              programTitle={appState.programTitle || DEFAULT_PROGRAM_TITLE}
+              splitType={appState.splitType || 'phul'}
+              dayCount={appState.routine.length}
+              startBwEntry={startBwEntry}
               sessionCount={appState.sessions.length}
               onUpdateSettings={(patch) =>
                 setAppState((prev) => ({
@@ -2195,14 +2377,23 @@
                   settings: { ...prev.settings, ...patch }
                 }))
               }
+              onUpdateStartingBw={handleUpdateStartingBw}
+              onOpenSplitBuilder={() => {
+                setShowSettings(false);
+                setShowSplitBuilder(true);
+              }}
               onExport={handleExportBackup}
               onImport={handleImportBackup}
               onResetRoutine={() => {
                 setAppState((prev) => ({
                   ...prev,
+                  programTitle: DEFAULT_PROGRAM_TITLE,
+                  splitType: 'phul',
                   routine: DEFAULT_ROUTINE,
-                  activeDrafts: {}
+                  activeDrafts: {},
+                  nextDayIndex: 0
                 }));
+                setSelectedDayIndex(0);
                 setShowSettings(false);
                 showToast('Routine restored to default 2-Set PHUL+.', 'info');
               }}
@@ -2214,12 +2405,103 @@
     }
 
     // =========================================================================
-    // 6. PROGRESS VIEW: BODYWEIGHT LOGGER + RELATIVE STRENGTH ENGINE
+    // 7. FIRST-RUN STARTING BODYWEIGHT QUICK SETUP CARD
     // =========================================================================
-    function ProgressView({ appState, latestBw, onLogBodyweight, onDeleteBw }) {
+    function StartingBwSetupCard({ initialWeight, initialUnit, onSave, onDismiss }) {
+      const [unit, setUnit] = useState(initialUnit || 'lbs');
+      const [val, setVal] = useState(String(initialWeight || 220));
+
+      return (
+        <div className="bg-white dark:bg-zinc-900 border border-emerald-500/40 rounded-2xl p-3.5 shadow-sm dark:shadow-none animate-slide-up">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <Icon name="Scale" size={16} />
+              </span>
+              <div>
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-zinc-900 dark:text-white">
+                  Set Starting Bodyweight
+                </h3>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Calibrates your Relative Strength (Weight ÷ BW) ratios
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onDismiss}
+              aria-label="Dismiss setup"
+              className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1"
+            >
+              <Icon name="X" size={15} />
+            </button>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              onSave(val, unit);
+            }}
+            className="mt-2.5 flex items-center gap-2"
+          >
+            <div className="flex bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-0.5 shrink-0">
+              {['lbs', 'kg'].map((u) => (
+                <button
+                  key={u}
+                  type="button"
+                  onClick={() => {
+                    const converted = convertBw(parseFloat(val) || 220, unit, u);
+                    setUnit(u);
+                    setVal(String(converted));
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition ${
+                    unit === u
+                      ? 'bg-emerald-500 text-zinc-950'
+                      : 'text-zinc-500 dark:text-zinc-400'
+                  }`}
+                >
+                  {u}
+                </button>
+              ))}
+            </div>
+            <input
+              type="number"
+              step="0.1"
+              inputMode="decimal"
+              value={val}
+              onChange={(e) => setVal(e.target.value)}
+              className="flex-1 min-w-0 h-10 px-3 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-bold text-zinc-950 dark:text-white outline-none focus:border-emerald-500 tabular-nums"
+              placeholder="Starting weight"
+            />
+            <button
+              type="submit"
+              className="h-10 px-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs shrink-0 active:scale-95 transition"
+            >
+              Confirm
+            </button>
+          </form>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8. PROGRESS VIEW: BODYWEIGHT LOGGER + RELATIVE STRENGTH ENGINE
+    // =========================================================================
+    function ProgressView({
+      appState,
+      latestBw,
+      startBwEntry,
+      onLogBodyweight,
+      onUpdateStartingBw,
+      onDeleteBw
+    }) {
       const [unit, setUnit] = useState(appState.settings.bwUnit || 'lbs');
       const [inputVal, setInputVal] = useState(
         String(convertBw(latestBw.weight, latestBw.unit, appState.settings.bwUnit || 'lbs'))
+      );
+      const [editingStart, setEditingStart] = useState(false);
+      const [startInputVal, setStartInputVal] = useState(
+        String(convertBw(startBwEntry.weight, startBwEntry.unit, appState.settings.bwUnit || 'lbs'))
       );
 
       const sortedBw = useMemo(
@@ -2227,12 +2509,10 @@
         [appState.bodyweights]
       );
 
-      const startBw = sortedBw[0] || latestBw;
-      const startInUnit = convertBw(startBw.weight, startBw.unit, unit);
+      const startInUnit = convertBw(startBwEntry.weight, startBwEntry.unit, unit);
       const currentInUnit = convertBw(latestBw.weight, latestBw.unit, unit);
       const deltaInUnit = Number((currentInUnit - startInUnit).toFixed(1));
 
-      // Key Lifts for Relative Strength (Bench, Squat, RDL, Overhead Press)
       const keyLifts = useMemo(() => {
         const list = [];
         appState.routine.forEach((day) => {
@@ -2243,7 +2523,6 @@
         return list;
       }, [appState.routine]);
 
-      // Simple SVG Sparkline points for bodyweight
       const sparkline = useMemo(() => {
         if (sortedBw.length < 2) return null;
         const vals = sortedBw.map((b) => convertBw(b.weight, b.unit, unit));
@@ -2263,30 +2542,33 @@
       return (
         <div className="space-y-4">
           {/* Bodyweight Tracker Card */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm dark:shadow-none">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-                  <Icon name="Scale" size={18} className="text-emerald-400" />
+                <h2 className="text-base font-extrabold text-zinc-950 dark:text-white flex items-center gap-2">
+                  <Icon name="Scale" size={18} className="text-emerald-600 dark:text-emerald-400" />
                   Bodyweight Cut Tracker
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Powers your relative strength ratios
                 </p>
               </div>
-              {/* lbs / kg Toggle */}
-              <div className="flex bg-zinc-950 border border-zinc-800 rounded-xl p-0.5">
+              <div className="flex bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-0.5">
                 {['lbs', 'kg'].map((u) => (
                   <button
                     key={u}
                     type="button"
                     onClick={() => {
                       const converted = convertBw(parseFloat(inputVal) || currentInUnit, unit, u);
+                      const startConv = convertBw(parseFloat(startInputVal) || startInUnit, unit, u);
                       setUnit(u);
                       setInputVal(String(converted));
+                      setStartInputVal(String(startConv));
                     }}
                     className={`px-3 py-1 rounded-lg text-xs font-bold uppercase transition ${
-                      unit === u ? 'bg-emerald-500 text-zinc-950' : 'text-zinc-400'
+                      unit === u
+                        ? 'bg-emerald-500 text-zinc-950'
+                        : 'text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
                     {u}
@@ -2297,29 +2579,39 @@
 
             {/* Stats Row */}
             <div className="grid grid-cols-3 gap-2 mt-3.5">
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              <div className="bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                   Current
                 </div>
-                <div className="text-lg font-black text-white tabular-nums mt-0.5">
+                <div className="text-lg font-black text-zinc-950 dark:text-white tabular-nums mt-0.5">
                   {currentInUnit} <span className="text-xs font-semibold text-zinc-400">{unit}</span>
                 </div>
               </div>
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                  Start
+              <button
+                type="button"
+                onClick={() => {
+                  setStartInputVal(String(startInUnit));
+                  setEditingStart((v) => !v);
+                }}
+                className="text-left bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/80 hover:border-emerald-500/40 rounded-xl p-2.5 transition"
+              >
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 flex items-center justify-between">
+                  <span>Start</span>
+                  <Icon name="Pencil" size={10} className="text-zinc-400" />
                 </div>
-                <div className="text-lg font-black text-zinc-300 tabular-nums mt-0.5">
-                  {startInUnit} <span className="text-xs font-semibold text-zinc-500">{unit}</span>
+                <div className="text-lg font-black text-zinc-700 dark:text-zinc-300 tabular-nums mt-0.5">
+                  {startInUnit} <span className="text-xs font-semibold text-zinc-400 dark:text-zinc-500">{unit}</span>
                 </div>
-              </div>
-              <div className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              </button>
+              <div className="bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-2.5">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                   Change
                 </div>
                 <div
                   className={`text-lg font-black tabular-nums mt-0.5 ${
-                    deltaInUnit <= 0 ? 'text-emerald-400' : 'text-amber-400'
+                    deltaInUnit <= 0
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-amber-600 dark:text-amber-400'
                   }`}
                 >
                   {deltaInUnit > 0 ? `+${deltaInUnit}` : deltaInUnit}{' '}
@@ -2327,6 +2619,36 @@
                 </div>
               </div>
             </div>
+
+            {/* Inline Starting Bodyweight Editor */}
+            {editingStart && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  onUpdateStartingBw(startInputVal, unit);
+                  setEditingStart(false);
+                }}
+                className="mt-2.5 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-emerald-500/40 flex items-center gap-2"
+              >
+                <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300 shrink-0">
+                  Start ({unit}):
+                </span>
+                <input
+                  type="number"
+                  step="0.1"
+                  inputMode="decimal"
+                  value={startInputVal}
+                  onChange={(e) => setStartInputVal(e.target.value)}
+                  className="flex-1 min-w-0 h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm font-bold text-zinc-950 dark:text-white outline-none tabular-nums"
+                />
+                <button
+                  type="submit"
+                  className="h-9 px-3 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-extrabold shrink-0"
+                >
+                  Save
+                </button>
+              </form>
+            )}
 
             {/* Quick Log Form */}
             <form
@@ -2336,17 +2658,17 @@
               }}
               className="mt-3 flex items-center gap-2"
             >
-              <div className="flex-1 flex items-center bg-zinc-950 border border-zinc-800 rounded-xl px-3 h-11 focus-within:border-emerald-500/60">
+              <div className="flex-1 flex items-center bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 h-11 focus-within:border-emerald-500/60">
                 <input
                   type="number"
                   step="0.1"
                   inputMode="decimal"
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
-                  className="flex-1 bg-transparent text-white font-bold text-sm outline-none tabular-nums"
+                  className="flex-1 bg-transparent text-zinc-950 dark:text-white font-bold text-sm outline-none tabular-nums"
                   placeholder="Enter weight"
                 />
-                <span className="text-xs font-bold text-zinc-500 uppercase">{unit}</span>
+                <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase">{unit}</span>
               </div>
               <button
                 type="submit"
@@ -2358,8 +2680,8 @@
 
             {/* Sparkline Trend */}
             {sparkline && (
-              <div className="mt-3.5 pt-3 border-t border-zinc-800/80">
-                <div className="text-[11px] font-semibold text-zinc-400 mb-1.5">
+              <div className="mt-3.5 pt-3 border-t border-zinc-200 dark:border-zinc-800/80">
+                <div className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1.5">
                   Bodyweight Trend ({sortedBw.length} weigh-ins)
                 </div>
                 <svg
@@ -2380,105 +2702,124 @@
           </div>
 
           {/* Relative Strength Engine Cards */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm dark:shadow-none">
             <div className="flex items-start justify-between gap-2 mb-3">
               <div>
-                <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-                  <Icon name="TrendingUp" size={18} className="text-sky-400" />
+                <h2 className="text-base font-extrabold text-zinc-950 dark:text-white flex items-center gap-2">
+                  <Icon name="TrendingUp" size={18} className="text-sky-600 dark:text-sky-400" />
                   Relative Strength (Weight ÷ BW)
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                   Watch your strength-to-bodyweight ratio climb as you lean out ({formatKg(latestBw.kg)} kg BW).
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2.5">
-              {keyLifts.map((lift) => {
-                const hist = getExerciseHistory(appState.sessions, lift.id);
-                const latestLog = hist[0];
-                const firstLog = hist[hist.length - 1];
-                const workingWeight = latestLog
-                  ? Number(latestLog.sets[0]?.weight || lift.defaultWeight)
-                  : lift.defaultWeight;
-                const workingReps = latestLog ? Number(latestLog.sets[0]?.reps || lift.minReps) : null;
+            {keyLifts.length === 0 ? (
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3">
+                No key lifts flagged yet. Tap the sliders icon on any exercise to enable <strong className="text-zinc-800 dark:text-zinc-200">Track in Relative Strength</strong>.
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {keyLifts.map((lift) => {
+                  const hist = getExerciseHistory(appState.sessions, lift.id);
+                  const latestLog = hist[0];
+                  const firstLog = hist[hist.length - 1];
+                  const workingWeight = latestLog
+                    ? Number(latestLog.sets[0]?.weight || lift.defaultWeight)
+                    : lift.defaultWeight;
+                  const workingReps = latestLog ? Number(latestLog.sets[0]?.reps || lift.minReps) : null;
 
-                const currentRatio = latestBw.kg > 0 ? workingWeight / latestBw.kg : 0;
-                const est1RM = workingReps ? workingWeight * (1 + workingReps / 30) : null;
-                const est1RMRatio = est1RM && latestBw.kg > 0 ? est1RM / latestBw.kg : null;
+                  const currentRatio = latestBw.kg > 0 ? workingWeight / latestBw.kg : 0;
+                  const est1RM = workingReps ? workingWeight * (1 + workingReps / 30) : null;
+                  const est1RMRatio = est1RM && latestBw.kg > 0 ? est1RM / latestBw.kg : null;
 
-                let ratioDelta = null;
-                if (firstLog && hist.length >= 2 && firstLog.bodyweightKg > 0) {
-                  const firstRatio = Number(firstLog.sets[0]?.weight || 0) / firstLog.bodyweightKg;
-                  ratioDelta = currentRatio - firstRatio;
-                }
+                  let ratioDelta = null;
+                  if (firstLog && hist.length >= 2 && firstLog.bodyweightKg > 0) {
+                    const firstRatio = Number(firstLog.sets[0]?.weight || 0) / firstLog.bodyweightKg;
+                    ratioDelta = currentRatio - firstRatio;
+                  }
 
-                return (
-                  <div
-                    key={lift.id}
-                    className="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-sm font-bold text-white truncate">{lift.name}</div>
-                      <div className="text-xs text-zinc-400 mt-0.5 tabular-nums">
-                        {latestLog ? (
-                          <>
-                            Working: <span className="text-zinc-200 font-semibold">{formatKg(workingWeight)} kg</span> × {workingReps}
-                            {est1RMRatio && (
-                              <span className="text-zinc-500"> • Est 1RM {est1RMRatio.toFixed(2)}× BW</span>
-                            )}
-                          </>
-                        ) : (
-                          <>Default: {formatKg(workingWeight)} kg (not logged yet)</>
-                        )}
+                  return (
+                    <div
+                      key={lift.id}
+                      className="bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold text-zinc-950 dark:text-white truncate">{lift.name}</div>
+                        <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+                          {latestLog ? (
+                            <>
+                              Working: <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{formatKg(workingWeight)} kg</span> × {workingReps}
+                              {est1RMRatio && (
+                                <span className="text-zinc-400 dark:text-zinc-500"> • Est 1RM {est1RMRatio.toFixed(2)}× BW</span>
+                              )}
+                            </>
+                          ) : (
+                            <>Default: {formatKg(workingWeight)} kg (not logged yet)</>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <div className="text-lg font-black text-emerald-600 dark:text-emerald-400 tabular-nums">
+                          {currentRatio.toFixed(2)}×
+                        </div>
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                          {ratioDelta !== null ? (
+                            <span
+                              className={
+                                ratioDelta >= 0
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-amber-600 dark:text-amber-400'
+                              }
+                            >
+                              {ratioDelta >= 0 ? '+' : ''}
+                              {ratioDelta.toFixed(2)}× BW
+                            </span>
+                          ) : (
+                            'of BW'
+                          )}
+                        </div>
                       </div>
                     </div>
-
-                    <div className="text-right shrink-0">
-                      <div className="text-lg font-black text-emerald-400 tabular-nums">
-                        {currentRatio.toFixed(2)}×
-                      </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                        {ratioDelta !== null ? (
-                          <span className={ratioDelta >= 0 ? 'text-emerald-400' : 'text-amber-400'}>
-                            {ratioDelta >= 0 ? '+' : ''}
-                            {ratioDelta.toFixed(2)}× BW
-                          </span>
-                        ) : (
-                          'of BW'
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Recent Bodyweight Entries */}
           {sortedBw.length > 0 && (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm dark:shadow-none">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">
                 Recent Weigh-Ins
               </h3>
-              <div className="divide-y divide-zinc-800/70">
+              <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
                 {[...sortedBw]
                   .reverse()
                   .slice(0, 8)
                   .map((b) => (
                     <div key={b.id} className="py-2 flex items-center justify-between text-sm">
-                      <span className="text-zinc-400 text-xs">{formatShortDate(b.dateISO)}</span>
+                      <span className="text-zinc-500 dark:text-zinc-400 text-xs">
+                        {formatShortDate(b.dateISO)}
+                        {b.id === startBwEntry.id && (
+                          <span className="ml-1.5 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
+                            Start
+                          </span>
+                        )}
+                      </span>
                       <div className="flex items-center gap-3">
-                        <span className="font-bold text-zinc-100 tabular-nums">
+                        <span className="font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
                           {b.weight} {b.unit}
-                          <span className="text-xs text-zinc-500 font-normal ml-1.5">
+                          <span className="text-xs text-zinc-400 dark:text-zinc-500 font-normal ml-1.5">
                             ({bwToKg(b.weight, b.unit).toFixed(1)} kg)
                           </span>
                         </span>
-                        {sortedBw.length > 1 && (
+                        {sortedBw.length > 1 && b.id !== startBwEntry.id && (
                           <button
                             onClick={() => onDeleteBw(b.id)}
-                            className="text-zinc-600 active:text-red-400 p-1"
+                            className="text-zinc-400 dark:text-zinc-600 active:text-red-500 dark:active:text-red-400 p-1"
                             aria-label="Delete weigh-in"
                           >
                             <Icon name="Trash2" size={14} />
@@ -2495,20 +2836,20 @@
     }
 
     // =========================================================================
-    // 7. WORKOUT HISTORY VIEW
+    // 9. WORKOUT HISTORY VIEW
     // =========================================================================
     function HistoryView({ sessions, onDeleteSession }) {
       const reversed = useMemo(() => [...sessions].reverse(), [sessions]);
 
       if (reversed.length === 0) {
         return (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center mx-auto mb-3">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 text-center shadow-sm dark:shadow-none">
+            <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 flex items-center justify-center mx-auto mb-3">
               <Icon name="CalendarClock" size={24} />
             </div>
-            <h2 className="text-base font-bold text-white">No Saved Workouts Yet</h2>
-            <p className="text-xs text-zinc-400 mt-1 max-w-xs mx-auto leading-relaxed">
-              Complete your sets on the Workout tab and tap <strong className="text-zinc-200">Finish & Save Workout</strong> to activate the rolling 2-session progression engine.
+            <h2 className="text-base font-bold text-zinc-950 dark:text-white">No Saved Workouts Yet</h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 max-w-xs mx-auto leading-relaxed">
+              Complete your sets on the Workout tab and tap <strong className="text-zinc-800 dark:text-zinc-200">Finish & Save Workout</strong> to activate the rolling 2-session progression engine.
             </p>
           </div>
         );
@@ -2517,19 +2858,19 @@
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-sm font-extrabold text-zinc-300 uppercase tracking-wider">
+            <h2 className="text-sm font-extrabold text-zinc-600 dark:text-zinc-300 uppercase tracking-wider">
               Completed Sessions ({reversed.length})
             </h2>
           </div>
           {reversed.map((sess) => (
             <div
               key={sess.id}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5"
+              className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 space-y-2.5 shadow-sm dark:shadow-none"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-extrabold text-white">{sess.dayName}</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5 tabular-nums">
+                  <h3 className="text-sm font-extrabold text-zinc-950 dark:text-white">{sess.dayName}</h3>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 tabular-nums">
                     {new Date(sess.dateISO).toLocaleDateString(undefined, {
                       weekday: 'short',
                       month: 'short',
@@ -2547,20 +2888,20 @@
                     }
                   }}
                   aria-label="Delete session"
-                  className="p-2 rounded-lg text-zinc-500 active:text-red-400 active:bg-zinc-800"
+                  className="p-2 rounded-lg text-zinc-400 dark:text-zinc-500 active:text-red-500 dark:active:text-red-400 active:bg-zinc-100 dark:active:bg-zinc-800"
                 >
                   <Icon name="Trash2" size={15} />
                 </button>
               </div>
 
-              <div className="border-t border-zinc-800/80 pt-2 space-y-1.5">
+              <div className="border-t border-zinc-200 dark:border-zinc-800/80 pt-2 space-y-1.5">
                 {sess.exercises.map((ex, i) => (
                   <div
                     key={`${sess.id}-${i}`}
                     className="flex items-center justify-between text-xs gap-2"
                   >
-                    <span className="text-zinc-300 font-medium truncate">{ex.name}</span>
-                    <span className="text-zinc-400 tabular-nums shrink-0 font-semibold">
+                    <span className="text-zinc-700 dark:text-zinc-300 font-medium truncate">{ex.name}</span>
+                    <span className="text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0 font-semibold">
                       {ex.sets
                         .map((s) => `${formatKg(s.weight)}×${s.reps}`)
                         .join('  |  ')}
@@ -2575,7 +2916,344 @@
     }
 
     // =========================================================================
-    // 8. EXERCISE HISTORY & CUSTOMIZATION MODAL
+    // 10. CUSTOM SPLIT & LABELS BUILDER MODAL
+    // =========================================================================
+    function SplitBuilderModal({
+      programTitle,
+      splitType,
+      routine,
+      onSave,
+      onRestorePhul,
+      onClose
+    }) {
+      const [title, setTitle] = useState(programTitle);
+      const [mode, setMode] = useState(splitType);
+      const [days, setDays] = useState(() =>
+        routine.map((d) => ({
+          ...d,
+          exercises: d.exercises.map((e) => ({ ...e }))
+        }))
+      );
+
+      const updateDayField = (idx, field, val) => {
+        setDays((prev) =>
+          prev.map((d, i) => (i === idx ? { ...d, [field]: val } : d))
+        );
+      };
+
+      const addDay = () => {
+        if (days.length >= 7) return;
+        const nextNum = days.length + 1;
+        setMode('custom');
+        setDays((prev) => [
+          ...prev,
+          {
+            dayIndex: prev.length,
+            id: `custom-day-${Date.now()}`,
+            shortName: `Day ${nextNum}`,
+            name: `Day ${nextNum}: Custom Session`,
+            scheduleHint: '',
+            focus: 'Custom Focus • 2 Working Sets',
+            exercises: []
+          }
+        ]);
+      };
+
+      const removeDay = (idx) => {
+        if (days.length <= 1) return;
+        setMode('custom');
+        setDays((prev) => prev.filter((_, i) => i !== idx));
+      };
+
+      const moveDay = (idx, dir) => {
+        const target = idx + dir;
+        if (target < 0 || target >= days.length) return;
+        setDays((prev) => {
+          const copy = [...prev];
+          const [item] = copy.splice(idx, 1);
+          copy.splice(target, 0, item);
+          return copy;
+        });
+      };
+
+      const startBlankCustomSplit = () => {
+        setMode('custom');
+        setTitle('Custom 2-Set Split');
+        setDays([
+          {
+            dayIndex: 0,
+            id: `custom-day-${Date.now()}-1`,
+            shortName: 'Push',
+            name: 'Day 1: Push',
+            scheduleHint: 'Mon',
+            focus: 'Chest, Shoulders & Triceps • 2 Working Sets',
+            exercises: []
+          },
+          {
+            dayIndex: 1,
+            id: `custom-day-${Date.now()}-2`,
+            shortName: 'Pull',
+            name: 'Day 2: Pull',
+            scheduleHint: 'Wed',
+            focus: 'Back, Rear Delts & Biceps • 2 Working Sets',
+            exercises: []
+          },
+          {
+            dayIndex: 2,
+            id: `custom-day-${Date.now()}-3`,
+            shortName: 'Legs',
+            name: 'Day 3: Legs',
+            scheduleHint: 'Fri',
+            focus: 'Quads, Hamstrings & Calves • 2 Working Sets',
+            exercises: []
+          }
+        ]);
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        onSave({
+          programTitle: title,
+          splitType: mode,
+          routine: days
+        });
+      };
+
+      return (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-lg bg-white dark:bg-zinc-900 border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up safe-bottom"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="px-4 pt-4 pb-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-extrabold text-zinc-950 dark:text-white">
+                  Base Workout Split & Labels
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  Customize split structure, day tabs, and program labels
+                </p>
+              </div>
+              <button
+                onClick={onClose}
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0"
+              >
+                <Icon name="X" size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-4 overflow-y-auto flex-1 space-y-4">
+              {/* Base Split Preset Switcher */}
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Base Template
+                </label>
+                <div className="grid grid-cols-2 gap-2 mt-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (
+                        mode === 'phul' ||
+                        window.confirm('Switch back to the default 4-Day 2-Set PHUL+ template?')
+                      ) {
+                        onRestorePhul();
+                      }
+                    }}
+                    className={`p-2.5 rounded-xl border text-left transition ${
+                      mode === 'phul'
+                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-800 dark:text-emerald-200'
+                        : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <div className="text-xs font-extrabold">2-Set PHUL+ (4-Day)</div>
+                    <div className="text-[11px] opacity-80 mt-0.5">Upper/Lower Power & Hyp</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setMode('custom')}
+                    className={`p-2.5 rounded-xl border text-left transition ${
+                      mode === 'custom'
+                        ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-800 dark:text-emerald-200'
+                        : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <div className="text-xs font-extrabold">Custom Split</div>
+                    <div className="text-[11px] opacity-80 mt-0.5">Design days & labels manually</div>
+                  </button>
+                </div>
+
+                {mode === 'custom' && (
+                  <div className="mt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm('Replace current days with a clean 3-day Push/Pull/Legs custom starter?')) {
+                          startBlankCustomSplit();
+                        }
+                      }}
+                      className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+                    >
+                      Load clean 3-day Push / Pull / Legs starter
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Program Header Label */}
+              <div>
+                <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+                  App Header / Program Title
+                </label>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g., 2-Set PHUL+ or Custom PPL"
+                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-semibold text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
+                  required
+                />
+              </div>
+
+              {/* Days & Labels List */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Training Days ({days.length}/7)
+                  </span>
+                  {days.length < 7 && (
+                    <button
+                      type="button"
+                      onClick={addDay}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                    >
+                      <Icon name="Plus" size={14} />
+                      Add Day
+                    </button>
+                  )}
+                </div>
+
+                {days.map((d, idx) => (
+                  <div
+                    key={d.id}
+                    className="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                        Day {idx + 1} • {d.exercises.length} lifts
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => moveDay(idx, -1)}
+                          aria-label="Move day up"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 disabled:opacity-30"
+                        >
+                          <Icon name="ChevronUp" size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === days.length - 1}
+                          onClick={() => moveDay(idx, 1)}
+                          aria-label="Move day down"
+                          className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 disabled:opacity-30"
+                        >
+                          <Icon name="ChevronDown" size={14} />
+                        </button>
+                        {days.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (window.confirm(`Remove "${d.name}" from split?`)) {
+                                removeDay(idx);
+                              }
+                            }}
+                            aria-label="Remove day"
+                            className="w-7 h-7 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500 dark:text-red-400"
+                          >
+                            <Icon name="Trash2" size={13} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="col-span-2">
+                        <label className="text-[10px] font-bold uppercase text-zinc-400">
+                          Full Session Title
+                        </label>
+                        <input
+                          type="text"
+                          value={d.name}
+                          onChange={(e) => updateDayField(idx, 'name', e.target.value)}
+                          className="mt-0.5 w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold uppercase text-zinc-400">
+                          Day Tag
+                        </label>
+                        <input
+                          type="text"
+                          value={d.scheduleHint}
+                          onChange={(e) => updateDayField(idx, 'scheduleHint', e.target.value)}
+                          placeholder="Mon"
+                          className="mt-0.5 w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="text-[10px] font-bold uppercase text-zinc-400">
+                          Tab Short Label
+                        </label>
+                        <input
+                          type="text"
+                          value={d.shortName}
+                          onChange={(e) => updateDayField(idx, 'shortName', e.target.value)}
+                          placeholder="Upper Pwr"
+                          className="mt-0.5 w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold uppercase text-zinc-400">
+                          Focus Subtitle
+                        </label>
+                        <input
+                          type="text"
+                          value={d.focus}
+                          onChange={(e) => updateDayField(idx, 'focus', e.target.value)}
+                          placeholder="2 Working Sets"
+                          className="mt-0.5 w-full h-9 px-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-800 dark:text-zinc-200 outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="submit"
+                className="w-full h-12 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20"
+              >
+                Save Split & Labels
+              </button>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 11. EXERCISE HISTORY & CUSTOMIZATION MODAL
     // =========================================================================
     function ExerciseModal({ dayIndex, exercise, initialTab, sessions, onClose, onSave, onDelete }) {
       const [tab, setTab] = useState(initialTab || 'history');
@@ -2600,18 +3278,18 @@
           onClick={onClose}
         >
           <div
-            className="w-full max-w-lg bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden animate-slide-up safe-bottom"
+            className="w-full max-w-lg bg-white dark:bg-zinc-900 border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden animate-slide-up safe-bottom"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-4 pt-4 pb-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+            <div className="px-4 pt-4 pb-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <h3 className="text-base font-extrabold text-white truncate">{exercise.name}</h3>
-                <p className="text-xs text-zinc-400">2 Working Sets • RIR {exercise.rir}</p>
+                <h3 className="text-base font-extrabold text-zinc-950 dark:text-white truncate">{exercise.name}</h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">2 Working Sets • RIR {exercise.rir}</p>
               </div>
               <button
                 onClick={onClose}
-                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0"
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center shrink-0"
               >
                 <Icon name="X" size={18} />
               </button>
@@ -2624,8 +3302,8 @@
                 onClick={() => setTab('history')}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
                   tab === 'history'
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-zinc-800 text-zinc-400'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
                 }`}
               >
                 Recent History ({history.length})
@@ -2635,8 +3313,8 @@
                 onClick={() => setTab('edit')}
                 className={`flex-1 py-2 rounded-xl text-xs font-bold transition ${
                   tab === 'edit'
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
-                    : 'bg-zinc-800 text-zinc-400'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
                 }`}
               >
                 Customize / Swap
@@ -2647,11 +3325,11 @@
             <div className="p-4 overflow-y-auto flex-1">
               {tab === 'history' ? (
                 <div className="space-y-2.5">
-                  <div className="text-xs text-zinc-400 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2.5">
-                    Rolling Progression strictly evaluates your <strong className="text-emerald-300">Last 2 Sessions</strong> so fat loss never penalizes you against old heavier-BW PRs.
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 rounded-xl p-2.5">
+                    Rolling Progression strictly evaluates your <strong className="text-emerald-700 dark:text-emerald-300">Last 2 Sessions</strong> so fat loss never penalizes you against old heavier-BW PRs.
                   </div>
                   {history.length === 0 ? (
-                    <p className="text-sm text-zinc-500 text-center py-6">
+                    <p className="text-sm text-zinc-400 dark:text-zinc-500 text-center py-6">
                       No sessions logged for this exercise yet.
                     </p>
                   ) : (
@@ -2660,17 +3338,17 @@
                         key={h.sessionId}
                         className={`p-3 rounded-xl border flex items-center justify-between ${
                           i < 2
-                            ? 'bg-zinc-950 border-emerald-500/30'
-                            : 'bg-zinc-950/50 border-zinc-800/80 opacity-75'
+                            ? 'bg-zinc-50 dark:bg-zinc-950 border-emerald-500/40 dark:border-emerald-500/30'
+                            : 'bg-zinc-50/50 dark:bg-zinc-950/50 border-zinc-200 dark:border-zinc-800/80 opacity-75'
                         }`}
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white">
+                            <span className="text-xs font-bold text-zinc-900 dark:text-white">
                               {formatShortDate(h.dateISO)}
                             </span>
                             {i < 2 && (
-                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                                 Active Window
                               </span>
                             )}
@@ -2682,7 +3360,7 @@
                             </div>
                           )}
                         </div>
-                        <div className="text-right tabular-nums text-xs font-bold text-zinc-200 space-y-0.5">
+                        <div className="text-right tabular-nums text-xs font-bold text-zinc-800 dark:text-zinc-200 space-y-0.5">
                           {h.sets.map((s, si) => (
                             <div key={si}>
                               S{si + 1}: {formatKg(s.weight)} kg × {s.reps}
@@ -2696,64 +3374,64 @@
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <div>
-                    <label className="text-xs font-bold text-zinc-400">Exercise Name</label>
+                    <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Exercise Name</label>
                     <input
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none focus:border-emerald-500"
+                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
                       required
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="text-xs font-bold text-zinc-400">Min Target Reps</label>
+                      <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Min Target Reps</label>
                       <input
                         type="number"
                         value={form.minReps}
                         onChange={(e) => setForm({ ...form, minReps: e.target.value })}
-                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-400">Max Target Reps</label>
+                      <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Max Target Reps</label>
                       <input
                         type="number"
                         value={form.maxReps}
                         onChange={(e) => setForm({ ...form, maxReps: e.target.value })}
-                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none tabular-nums"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <label className="text-xs font-bold text-zinc-400">Step (kg)</label>
+                      <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Step (kg)</label>
                       <input
                         type="number"
                         step="0.5"
                         value={form.step}
                         onChange={(e) => setForm({ ...form, step: e.target.value })}
-                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-400">Default (kg)</label>
+                      <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Default (kg)</label>
                       <input
                         type="number"
                         step="0.5"
                         value={form.defaultWeight}
                         onChange={(e) => setForm({ ...form, defaultWeight: e.target.value })}
-                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none tabular-nums"
+                        className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-400">Rest (sec)</label>
+                      <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Rest (sec)</label>
                       <select
                         value={form.restSeconds}
                         onChange={(e) => setForm({ ...form, restSeconds: Number(e.target.value) })}
-                        className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                        className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                       >
                         <option value={90}>1:30 (90s)</option>
                         <option value={120}>2:00 (120s)</option>
@@ -2764,25 +3442,38 @@
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-zinc-400">Coaching Cue</label>
+                    <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Coaching Cue</label>
                     <input
                       type="text"
                       value={form.cue}
                       onChange={(e) => setForm({ ...form, cue: e.target.value })}
-                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                      className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between py-1">
-                    <label className="text-xs font-semibold text-zinc-300">
-                      Show Dynamic Warm-Up Ramp
-                    </label>
-                    <input
-                      type="checkbox"
-                      checked={!!form.hasWarmup}
-                      onChange={(e) => setForm({ ...form, hasWarmup: e.target.checked })}
-                      className="w-5 h-5 accent-emerald-500"
-                    />
+                  <div className="space-y-2 py-1">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                        Show Dynamic Warm-Up Ramp
+                      </label>
+                      <input
+                        type="checkbox"
+                        checked={!!form.hasWarmup}
+                        onChange={(e) => setForm({ ...form, hasWarmup: e.target.checked })}
+                        className="w-5 h-5 accent-emerald-500"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                        Track in Relative Strength (Weight ÷ BW)
+                      </label>
+                      <input
+                        type="checkbox"
+                        checked={!!form.isKeyLift}
+                        onChange={(e) => setForm({ ...form, isKeyLift: e.target.checked })}
+                        className="w-5 h-5 accent-emerald-500"
+                      />
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 pt-2">
@@ -2793,7 +3484,7 @@
                           onDelete(dayIndex, exercise.id);
                         }
                       }}
-                      className="h-11 px-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-bold"
+                      className="h-11 px-3.5 rounded-xl bg-red-500/10 dark:bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-300 text-xs font-bold"
                     >
                       Remove
                     </button>
@@ -2813,7 +3504,7 @@
     }
 
     // =========================================================================
-    // 9. ADD EXERCISE MODAL
+    // 12. ADD EXERCISE MODAL
     // =========================================================================
     function AddExerciseModal({ dayIndex, dayName, onClose, onAdd }) {
       const [name, setName] = useState('');
@@ -2822,7 +3513,7 @@
       const [step, setStep] = useState(2.5);
       const [defaultWeight, setDefaultWeight] = useState(30);
       const [restSeconds, setRestSeconds] = useState(120);
-      const [rir, setRir] = useState('0–1');
+      const [isKeyLift, setIsKeyLift] = useState(false);
       const [cue, setCue] = useState('');
 
       const handleSubmit = (e) => {
@@ -2836,10 +3527,10 @@
           maxReps: Number(maxReps) || 12,
           step: Number(step) || 2.5,
           defaultWeight: Number(defaultWeight) || 0,
-          rir,
+          rir: '0–1',
           restSeconds: Number(restSeconds) || 120,
           hasWarmup: false,
-          isKeyLift: false,
+          isKeyLift,
           repSuffix: '',
           cue: cue.trim() || 'Controlled eccentric; focus on full stretch.'
         });
@@ -2851,77 +3542,77 @@
           onClick={onClose}
         >
           <div
-            className="w-full max-w-lg bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-4 animate-slide-up safe-bottom"
+            className="w-full max-w-lg bg-white dark:bg-zinc-900 border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl p-4 animate-slide-up safe-bottom"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-              <h3 className="text-base font-extrabold text-white">Add Exercise • {dayName}</h3>
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
+              <h3 className="text-base font-extrabold text-zinc-950 dark:text-white">Add Exercise • {dayName}</h3>
               <button
                 onClick={onClose}
-                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center"
               >
                 <Icon name="X" size={18} />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="space-y-3 mt-3">
               <div>
-                <label className="text-xs font-bold text-zinc-400">Exercise Name</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Exercise Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g., Cable Face Pull"
-                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none focus:border-emerald-500"
+                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none focus:border-emerald-500"
                   required
                 />
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-xs font-bold text-zinc-400">Min Reps</label>
+                  <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Min Reps</label>
                   <input
                     type="number"
                     value={minReps}
                     onChange={(e) => setMinReps(e.target.value)}
-                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-zinc-400">Max Reps</label>
+                  <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Max Reps</label>
                   <input
                     type="number"
                     value={maxReps}
                     onChange={(e) => setMaxReps(e.target.value)}
-                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="text-xs font-bold text-zinc-400">Step (kg)</label>
+                  <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Step (kg)</label>
                   <input
                     type="number"
                     step="0.5"
                     value={step}
                     onChange={(e) => setStep(e.target.value)}
-                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-zinc-400">Start (kg)</label>
+                  <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Start (kg)</label>
                   <input
                     type="number"
                     step="0.5"
                     value={defaultWeight}
                     onChange={(e) => setDefaultWeight(e.target.value)}
-                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-zinc-400">Rest</label>
+                  <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Rest</label>
                   <select
                     value={restSeconds}
                     onChange={(e) => setRestSeconds(Number(e.target.value))}
-                    className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                    className="mt-1 w-full h-11 px-2 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
                   >
                     <option value={90}>1:30</option>
                     <option value={120}>2:00</option>
@@ -2931,13 +3622,24 @@
                 </div>
               </div>
               <div>
-                <label className="text-xs font-bold text-zinc-400">Cue (optional)</label>
+                <label className="text-xs font-bold text-zinc-500 dark:text-zinc-400">Cue (optional)</label>
                 <input
                   type="text"
                   value={cue}
                   onChange={(e) => setCue(e.target.value)}
                   placeholder="Form reminder..."
-                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white outline-none"
+                  className="mt-1 w-full h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm text-zinc-950 dark:text-white outline-none"
+                />
+              </div>
+              <div className="flex items-center justify-between py-0.5">
+                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Track in Relative Strength (Weight ÷ BW)
+                </label>
+                <input
+                  type="checkbox"
+                  checked={isKeyLift}
+                  onChange={(e) => setIsKeyLift(e.target.checked)}
+                  className="w-5 h-5 accent-emerald-500"
                 />
               </div>
               <button
@@ -2953,18 +3655,27 @@
     }
 
     // =========================================================================
-    // 10. SETTINGS & PORTABLE BACKUP MODAL
+    // 13. SETTINGS, STARTING WEIGHT, SPLIT & PORTABLE BACKUP MODAL
     // =========================================================================
     function SettingsModal({
       settings,
+      programTitle,
+      splitType,
+      dayCount,
+      startBwEntry,
       sessionCount,
       onUpdateSettings,
+      onUpdateStartingBw,
+      onOpenSplitBuilder,
       onExport,
       onImport,
       onResetRoutine,
       onClose
     }) {
       const fileInputRef = useRef(null);
+      const [bwUnit, setBwUnit] = useState(startBwEntry?.unit || settings.bwUnit || 'lbs');
+      const [startBwVal, setStartBwVal] = useState(String(startBwEntry?.weight || 220));
+      const isDark = settings.theme !== 'light';
 
       return (
         <div
@@ -2972,106 +3683,204 @@
           onClick={onClose}
         >
           <div
-            className="w-full max-w-md bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-4 space-y-4 animate-slide-up safe-bottom"
+            className="w-full max-w-md bg-white dark:bg-zinc-900 border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up safe-bottom"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-2.5 border-b border-zinc-800">
+            <div className="px-4 pt-4 pb-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
               <div>
-                <h3 className="text-base font-extrabold text-white">Settings & Backup</h3>
-                <p className="text-xs text-zinc-400">
-                  100% Local-First • Private per device ({sessionCount} sessions saved)
+                <h3 className="text-base font-extrabold text-zinc-950 dark:text-white">Settings & Customization</h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                  100% Local-First • {sessionCount} sessions saved
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="w-9 h-9 rounded-xl bg-zinc-800 text-zinc-300 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 flex items-center justify-center"
               >
                 <Icon name="X" size={18} />
               </button>
             </div>
 
-            {/* Portable JSON Backup */}
-            <div className="space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Portable Data Backup
+            <div className="p-4 overflow-y-auto space-y-4">
+              {/* Appearance: Dark / Light Mode Toggle */}
+              <div className="space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Appearance
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: 'dark', label: 'Dark Mode', icon: 'Moon' },
+                    { id: 'light', label: 'Light Mode', icon: 'Sun' }
+                  ].map((opt) => {
+                    const active = (isDark ? 'dark' : 'light') === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => onUpdateSettings({ theme: opt.id })}
+                        className={`h-11 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition ${
+                          active
+                            ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-700 dark:text-emerald-300'
+                            : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400'
+                        }`}
+                      >
+                        <Icon name={opt.icon} size={15} />
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={onExport}
-                className="w-full h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
-              >
-                <Icon name="Download" size={17} />
-                Export Backup (.json)
-              </button>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={onImport}
-                className="hidden"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full h-12 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
-              >
-                <Icon name="Upload" size={17} />
-                Import Backup (.json)
-              </button>
-            </div>
-
-            {/* Timer Alerts */}
-            <div className="space-y-2.5 pt-2 border-t border-zinc-800">
-              <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Rest Timer Alerts
+              {/* Base Workout Split & Labels */}
+              <div className="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Base Workout Split
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenSplitBuilder}
+                  className="w-full p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 text-left active:scale-[0.99] transition"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-zinc-950 dark:text-white">
+                      {programTitle} ({dayCount}-Day)
+                    </div>
+                    <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                      {splitType === 'custom'
+                        ? 'Custom split active • Tap to edit days & labels'
+                        : 'PHUL+ Upper/Lower • Tap to switch to custom split or rename labels'}
+                    </div>
+                  </div>
+                  <Icon name="ChevronRight" size={18} className="text-zinc-400 shrink-0" />
+                </button>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-zinc-200 font-medium">Gentle Audio Chime at 0:00</span>
-                <input
-                  type="checkbox"
-                  checked={!!settings.soundEnabled}
-                  onChange={(e) => {
-                    unlockAudio();
-                    onUpdateSettings({ soundEnabled: e.target.checked });
+
+              {/* Starting Bodyweight Setup */}
+              <div className="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Starting Bodyweight
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    onUpdateStartingBw(startBwVal, bwUnit);
                   }}
-                  className="w-5 h-5 accent-emerald-500"
-                />
+                  className="flex items-center gap-2"
+                >
+                  <div className="flex bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl p-0.5 shrink-0">
+                    {['lbs', 'kg'].map((u) => (
+                      <button
+                        key={u}
+                        type="button"
+                        onClick={() => {
+                          const converted = convertBw(parseFloat(startBwVal) || 220, bwUnit, u);
+                          setBwUnit(u);
+                          setStartBwVal(String(converted));
+                        }}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition ${
+                          bwUnit === u
+                            ? 'bg-emerald-500 text-zinc-950'
+                            : 'text-zinc-500 dark:text-zinc-400'
+                        }`}
+                      >
+                        {u}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    type="number"
+                    step="0.1"
+                    inputMode="decimal"
+                    value={startBwVal}
+                    onChange={(e) => setStartBwVal(e.target.value)}
+                    className="flex-1 min-w-0 h-11 px-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-bold text-zinc-950 dark:text-white outline-none focus:border-emerald-500 tabular-nums"
+                  />
+                  <button
+                    type="submit"
+                    className="h-11 px-4 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs shrink-0 active:scale-95 transition"
+                  >
+                    Set
+                  </button>
+                </form>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-zinc-200 font-medium">Haptic Vibration at 0:00</span>
+
+              {/* Portable JSON Backup */}
+              <div className="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Portable Data Backup
+                </div>
+                <button
+                  type="button"
+                  onClick={onExport}
+                  className="w-full h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                >
+                  <Icon name="Download" size={17} />
+                  Export Backup (.json)
+                </button>
+
                 <input
-                  type="checkbox"
-                  checked={!!settings.vibrateEnabled}
-                  onChange={(e) => onUpdateSettings({ vibrateEnabled: e.target.checked })}
-                  className="w-5 h-5 accent-emerald-500"
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={onImport}
+                  className="hidden"
                 />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                >
+                  <Icon name="Upload" size={17} />
+                  Import Backup (.json)
+                </button>
               </div>
-            </div>
 
-            {/* PWA Install Tip */}
-            <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-400 leading-relaxed">
-              <strong className="text-zinc-200">Install as App:</strong> On iPhone Safari tap{' '}
-              <span className="text-zinc-200 font-semibold">Share → Add to Home Screen</span>. On Android Chrome tap{' '}
-              <span className="text-zinc-200 font-semibold">Menu → Install App</span>. Family members sharing this link keep completely separate private logs on their own phones.
-            </div>
+              {/* Timer Alerts */}
+              <div className="space-y-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Rest Timer Alerts
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-zinc-800 dark:text-zinc-200 font-medium">Gentle Audio Chime at 0:00</span>
+                  <input
+                    type="checkbox"
+                    checked={!!settings.soundEnabled}
+                    onChange={(e) => {
+                      unlockAudio();
+                      onUpdateSettings({ soundEnabled: e.target.checked });
+                    }}
+                    className="w-5 h-5 accent-emerald-500"
+                  />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-zinc-800 dark:text-zinc-200 font-medium">Haptic Vibration at 0:00</span>
+                  <input
+                    type="checkbox"
+                    checked={!!settings.vibrateEnabled}
+                    onChange={(e) => onUpdateSettings({ vibrateEnabled: e.target.checked })}
+                    className="w-5 h-5 accent-emerald-500"
+                  />
+                </div>
+              </div>
 
-            {/* Restore Default Routine */}
-            <button
-              type="button"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    'Reset exercise list back to the original 4-day 2-Set PHUL+ template? Your saved workout history and bodyweights will be kept.'
-                  )
-                ) {
-                  onResetRoutine();
-                }
-              }}
-              className="w-full py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs font-semibold active:text-amber-300"
-            >
-              Restore Default 2-Set PHUL+ Routine
-            </button>
+              {/* Restore Default Routine */}
+              <button
+                type="button"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      'Reset split and exercise list back to the original 4-day 2-Set PHUL+ template? Your saved workout history and bodyweights will be kept.'
+                    )
+                  ) {
+                    onResetRoutine();
+                  }
+                }}
+                className="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 text-xs font-semibold active:text-amber-600 dark:active:text-amber-300"
+              >
+                Restore Default 2-Set PHUL+ Routine
+              </button>
+            </div>
           </div>
         </div>
       );
@@ -3081,7 +3890,7 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
-<script>
+  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -3090,6 +3899,5 @@
       });
     }
   </script>
-</body>  
 </body>
 </html>
